@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قطوف | QOTOUF - فنادق رمضان 1448 هـ / 2027</title>
+  <title>قطوف | QOTOUF - حجوزات الفنادق</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -59,8 +59,8 @@
 
     .brand-logo-wrap {
       position: relative;
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,15 +69,15 @@
     .hold-ring {
       position: absolute;
       inset: 0;
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       transform: rotate(-90deg);
       pointer-events: none;
     }
 
     .hold-ring circle {
       fill: none;
-      stroke-width: 3;
+      stroke-width: 2.8;
     }
 
     .hold-ring .ring-bg {
@@ -86,8 +86,8 @@
 
     .hold-ring .ring-progress {
       stroke: var(--gold-light);
-      stroke-dasharray: 145;
-      stroke-dashoffset: 145;
+      stroke-dasharray: 158;
+      stroke-dashoffset: 158;
       stroke-linecap: round;
     }
 
@@ -97,16 +97,14 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.08);
+      background: #f8f6f0;
+      padding: 4px;
       transition: transform 0.2s ease;
     }
 
@@ -114,7 +112,7 @@
       transform: scale(0.94);
     }
 
-    .brand-text h1 { font-size: 21px; font-weight: 800; line-height: 1.2; }
+    .brand-text h1 { font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: 0.4px; }
     .brand-text span { font-size: 12px; color: var(--gold-light); display: block; }
 
     .contact-btn {
@@ -441,17 +439,27 @@
   <!-- Header (اضغط ضغطة مطولة 5 ثوانٍ على شعار قطوف لفتح لوحة الأدمن المخفية) -->
   <header>
     <div class="nav-container">
-      <div class="brand" id="qotoufBrand" title="قطوف">
+      <div class="brand" id="qotoufBrand" title="QOTOUF | قطوف">
         <div class="brand-logo-wrap">
-          <svg class="hold-ring" viewBox="0 0 50 50">
-            <circle class="ring-bg" cx="25" cy="25" r="23"></circle>
-            <circle class="ring-progress" cx="25" cy="25" r="23"></circle>
+          <svg class="hold-ring" viewBox="0 0 54 54">
+            <circle class="ring-bg" cx="27" cy="27" r="25"></circle>
+            <circle class="ring-progress" cx="27" cy="27" r="25"></circle>
           </svg>
-          <div class="brand-logo">ق</div>
+          <div class="brand-logo">
+            <!-- شعار QOTOUF | قطوف (Q متداخل مع ق) -->
+            <svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="شعار قطوف">
+              <circle cx="28" cy="30" r="16" fill="none" stroke="#143d32" stroke-width="5.5"/>
+              <path d="M36 40 L45 48" stroke="#143d32" stroke-width="5" stroke-linecap="round"/>
+              <path d="M35 16 C47 16 52 24 52 34 C52 44 43 49 30 49 C22 49 18 45 18 40" fill="none" stroke="#c9a96e" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="38" cy="11" r="2.6" fill="#c9a96e"/>
+              <circle cx="45" cy="11" r="2.6" fill="#c9a96e"/>
+              <path d="M12 55 Q32 49 52 55" fill="none" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
         <div class="brand-text">
           <h1>QOTOUF | قطوف</h1>
-          <span>حجوزات فنادق رمضان 1448 هـ / 2027</span>
+          <span>حجوزات فنادق مكة والمدينة</span>
         </div>
       </div>
       <a class="contact-btn" href="https://wa.me/966565893917" target="_blank">واتساب الحجز: 966565893917+</a>
@@ -461,7 +469,7 @@
   <!-- Home View -->
   <main id="homeView" class="hero">
     <div class="hero-title">
-      <span class="badge">موسم رمضان الكريم 1448 هـ - 2027</span>
+      <span class="badge">QOTOUF | قطوف للفنادق</span>
       <h2>اختر وجهتك الآن</h2>
       <p>استعرض الفنادق المتوفرة في مكة المكرمة والمدينة المنورة مع الصور، عدد الليالي، والأسعار بالريال السعودي.</p>
     </div>
@@ -624,7 +632,7 @@
   <div class="status-toast" id="toast"></div>
 
   <footer>
-    <p><strong>QOTOUF | قطوف</strong> — حجوزات فنادق مكة المكرمة والمدينة المنورة (رمضان 1448 هـ / 2027)</p>
+    <p><strong>QOTOUF | قطوف</strong> — حجوزات فنادق مكة المكرمة والمدينة المنورة</p>
     <p style="margin-top:6px;">
       واتساب: <a href="https://wa.me/966565893917" target="_blank">+966 56 589 3917</a> |
       البريد الإلكتروني: <a href="mailto:qotouf.travel@gmail.com">qotouf.travel@gmail.com</a>
@@ -637,49 +645,48 @@
     const DEFAULT_MAKKAH_IMG = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80";
     const DEFAULT_MADINAH_IMG = "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80";
 
-    // البيانات الافتراضية من ملف PDF (تُستخدم كنسخة أولية ولرفعها للشيت)
     const INITIAL_HOTELS = [
-      { id: "mk1", city: "makkah", name: "المروة ريحان", en: "Al Marwa Rayhaan Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }] },
-      { id: "mk2", city: "makkah", name: "موفنبيك برج هاجر", en: "Mövenpick Hajar Tower Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,030 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "44,000 SAR" }] },
-      { id: "mk3", city: "makkah", name: "بولمان زمزم مكة", en: "Pullman ZamZam Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,000 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "43,000 SAR" }] },
-      { id: "mk4", city: "makkah", name: "برج الصفوة 1", en: "Safwa Tower 1", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 2,250 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
-      { id: "mk5", city: "makkah", name: "روتانا جبل عمر", en: "Rotana Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 1,950 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
-      { id: "mk6", city: "makkah", name: "فيرمونت برج الساعة", en: "Fairmont Clock Tower", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,450 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,700 - 3,350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "76,000 SAR" }] },
-      { id: "mk7", city: "makkah", name: "سويس أوتيل مكة", en: "Swissôtel Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,150 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,250 - 2,550 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }] },
-      { id: "mk8", city: "makkah", name: "سويس أوتيل المقام", en: "Swissôtel Al Maqam", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,100 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,150 - 2,500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "45,000 SAR" }] },
-      { id: "mk9", city: "makkah", name: "العنوان جبل عمر", en: "Address Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "1,700 - 1,800 SAR" }, { label: "العشر الأواخر - إفطار (10 ليالي)", price: "31,000 SAR" }, { label: "العشر الأواخر - كامل (10 ليالي)", price: "35,000 SAR" }] },
-      { id: "mk10", city: "makkah", name: "أنجم مكة", en: "Anjum Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "1,475 - 1,650 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "28,000 SAR" }] },
-      { id: "mk11", city: "makkah", name: "برج الصفوة 3", en: "Safwa Tower 3", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,750 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,850 - 2,400 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
-      { id: "mk12", city: "makkah", name: "برستيج أجياد", en: "Prestige Ajyad", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,350 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,250 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "26,000 SAR" }] },
-      { id: "mk13", city: "makkah", name: "أزكا الصفا", en: "Azka Al Safa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,250 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,150 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "20,000 SAR" }] },
-      { id: "mk14", city: "makkah", name: "الماسة جراند", en: "Al Masa Grand", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "850 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "750 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "19,000 SAR" }] },
-      { id: "mk15", city: "makkah", name: "ميسان المشاعر", en: "Maysan Al Mashaer", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "950 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "975 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "21,500 SAR" }] },
-      { id: "mk16", city: "makkah", name: "ميسان المقام", en: "Maysan Al Maqam", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "770 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "800 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "17,100 SAR" }] },
-      { id: "mk17", city: "makkah", name: "فور بوينتس النسيم", en: "Four Points Al Naseem", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "330 - 400 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "7,500 SAR" }] },
-      { id: "mk18", city: "makkah", name: "فوكو مكة", en: "voco Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "375 - 475 SAR" }, { label: "27/2 - 3/3 (4 ليالي)", price: "4,200 SAR" }, { label: "3/3 - 7/3 (4 ليالي)", price: "6,150 SAR" }, { label: "7/3 - 9/3 (ليلتان)", price: "2,000 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "10,800 SAR" }] },
-      { id: "mk19", city: "makkah", name: "نوفوتيل ذاخر", en: "Novotel Thakher", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 330 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,000 SAR" }] },
-      { id: "mk20", city: "makkah", name: "ندى أجياد", en: "Nada Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "15,000 SAR" }] },
-      { id: "mk21", city: "makkah", name: "واحة أجياد", en: "Waha Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,500 SAR" }] },
-      { id: "mk22", city: "makkah", name: "العليان الذهبي", en: "Olayan Golden", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
-      { id: "mk23", city: "makkah", name: "فجر البديع 4", en: "Fajar Badea 4", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "400 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "420 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "9,000 SAR" }] },
-      { id: "mk24", city: "makkah", name: "وينر إن أجياد", en: "Winner Inn Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "530 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "575 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
-      { id: "mk25", city: "makkah", name: "أبراج نوازي", en: "Nawazi Towers", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "350 - 425 SAR" }, { label: "29 ليلة", price: "15,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "10,500 SAR" }] },
-      { id: "mk26", city: "makkah", name: "فيوليت العزيزية", en: "Violet Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,500 SAR" }] },
-      { id: "mk27", city: "makkah", name: "سنود أجياد", en: "Snood Ajyad", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "700 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "650 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "16,500 SAR" }] },
-      { id: "mk28", city: "makkah", name: "بدر الماسة", en: "Badr Al Masa", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "13,500 SAR" }] },
+      { id: "mk1", city: "makkah", name: "المروة ريحان", en: "Al Marwa Rayhaan Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "10 ليالي", price: "48,000 SAR" }] },
+      { id: "mk2", city: "makkah", name: "موفنبيك برج هاجر", en: "Mövenpick Hajar Tower Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,030 - 2,450 SAR" }, { label: "10 ليالي", price: "44,000 SAR" }] },
+      { id: "mk3", city: "makkah", name: "بولمان زمزم مكة", en: "Pullman ZamZam Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,000 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "10 ليالي", price: "43,000 SAR" }] },
+      { id: "mk4", city: "makkah", name: "برج الصفوة 1", en: "Safwa Tower 1", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 2,250 SAR" }, { label: "10 ليالي", price: "37,000 SAR" }] },
+      { id: "mk5", city: "makkah", name: "روتانا جبل عمر", en: "Rotana Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 1,950 SAR" }, { label: "10 ليالي", price: "37,000 SAR" }] },
+      { id: "mk6", city: "makkah", name: "فيرمونت برج الساعة", en: "Fairmont Clock Tower", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,450 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,700 - 3,350 SAR" }, { label: "10 ليالي", price: "76,000 SAR" }] },
+      { id: "mk7", city: "makkah", name: "سويس أوتيل مكة", en: "Swissôtel Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,150 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,250 - 2,550 SAR" }, { label: "10 ليالي", price: "48,000 SAR" }] },
+      { id: "mk8", city: "makkah", name: "سويس أوتيل المقام", en: "Swissôtel Al Maqam", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,100 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,150 - 2,500 SAR" }, { label: "10 ليالي", price: "45,000 SAR" }] },
+      { id: "mk9", city: "makkah", name: "العنوان جبل عمر", en: "Address Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "1,700 - 1,800 SAR" }, { label: "10 ليالي - إفطار", price: "31,000 SAR" }, { label: "10 ليالي - كامل", price: "35,000 SAR" }] },
+      { id: "mk10", city: "makkah", name: "أنجم مكة", en: "Anjum Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "1,475 - 1,650 SAR" }, { label: "10 ليالي", price: "28,000 SAR" }] },
+      { id: "mk11", city: "makkah", name: "برج الصفوة 3", en: "Safwa Tower 3", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,750 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,850 - 2,400 SAR" }, { label: "10 ليالي", price: "37,000 SAR" }] },
+      { id: "mk12", city: "makkah", name: "برستيج أجياد", en: "Prestige Ajyad", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,350 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,250 SAR" }, { label: "10 ليالي", price: "26,000 SAR" }] },
+      { id: "mk13", city: "makkah", name: "أزكا الصفا", en: "Azka Al Safa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,250 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,150 SAR" }, { label: "10 ليالي", price: "20,000 SAR" }] },
+      { id: "mk14", city: "makkah", name: "الماسة جراند", en: "Al Masa Grand", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "850 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "750 SAR" }, { label: "10 ليالي", price: "19,000 SAR" }] },
+      { id: "mk15", city: "makkah", name: "ميسان المشاعر", en: "Maysan Al Mashaer", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "950 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "975 SAR" }, { label: "10 ليالي", price: "21,500 SAR" }] },
+      { id: "mk16", city: "makkah", name: "ميسان المقام", en: "Maysan Al Maqam", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "770 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "800 SAR" }, { label: "10 ليالي", price: "17,100 SAR" }] },
+      { id: "mk17", city: "makkah", name: "فور بوينتس النسيم", en: "Four Points Al Naseem", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "330 - 400 SAR" }, { label: "10 ليالي", price: "7,500 SAR" }] },
+      { id: "mk18", city: "makkah", name: "فوكو مكة", en: "voco Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "375 - 475 SAR" }, { label: "27/2 - 3/3 (4 ليالي)", price: "4,200 SAR" }, { label: "3/3 - 7/3 (4 ليالي)", price: "6,150 SAR" }, { label: "7/3 - 9/3 (ليلتان)", price: "2,000 SAR" }, { label: "10 ليالي", price: "10,800 SAR" }] },
+      { id: "mk19", city: "makkah", name: "نوفوتيل ذاخر", en: "Novotel Thakher", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 330 SAR" }, { label: "10 ليالي", price: "6,000 SAR" }] },
+      { id: "mk20", city: "makkah", name: "ندى أجياد", en: "Nada Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "10 ليالي", price: "15,000 SAR" }] },
+      { id: "mk21", city: "makkah", name: "واحة أجياد", en: "Waha Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "10 ليالي", price: "14,500 SAR" }] },
+      { id: "mk22", city: "makkah", name: "العليان الذهبي", en: "Olayan Golden", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
+      { id: "mk23", city: "makkah", name: "فجر البديع 4", en: "Fajar Badea 4", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "400 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "420 SAR" }, { label: "10 ليالي", price: "9,000 SAR" }] },
+      { id: "mk24", city: "makkah", name: "وينر إن أجياد", en: "Winner Inn Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "530 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "575 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
+      { id: "mk25", city: "makkah", name: "أبراج نوازي", en: "Nawazi Towers", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "350 - 425 SAR" }, { label: "29 ليلة", price: "15,450 SAR" }, { label: "10 ليالي", price: "10,500 SAR" }] },
+      { id: "mk26", city: "makkah", name: "فيوليت العزيزية", en: "Violet Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 350 SAR" }, { label: "10 ليالي", price: "6,500 SAR" }] },
+      { id: "mk27", city: "makkah", name: "سنود أجياد", en: "Snood Ajyad", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "700 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "650 SAR" }, { label: "10 ليالي", price: "16,500 SAR" }] },
+      { id: "mk28", city: "makkah", name: "بدر الماسة", en: "Badr Al Masa", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "13,500 SAR" }] },
       { id: "mk29", city: "makkah", name: "سنود الريان", en: "Snood Al Rayan", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "13,500 SAR" }] },
-      { id: "mk30", city: "makkah", name: "منازل أجياد", en: "Manazel Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "600 - 900 SAR" }, { label: "29 ليلة", price: "23,950 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,500 - 18,500 SAR" }] },
-      { id: "mk31", city: "makkah", name: "سيف المجد", en: "Saif Al Majd", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "470 SAR" }, { label: "العشر الأواخر", price: "عند الطلب" }] },
-      { id: "mk32", city: "makkah", name: "الماسة الفائزين", en: "Al Masa Al Faizeen", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "800 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "700 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "18,000 SAR" }] },
-      { id: "mk33", city: "makkah", name: "زوار البيت", en: "Zowar Al Bait", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "550 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
-      { id: "mk34", city: "makkah", name: "سدرة العالمي", en: "Sedra Al Alami", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
-      { id: "mk35", city: "makkah", name: "ضيافة الرجاء", en: "Diyafat Al Rajaa", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk30", city: "makkah", name: "منازل أجياد", en: "Manazel Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "600 - 900 SAR" }, { label: "29 ليلة", price: "23,950 SAR" }, { label: "10 ليالي", price: "14,500 - 18,500 SAR" }] },
+      { id: "mk31", city: "makkah", name: "سيف المجد", en: "Saif Al Majd", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "470 SAR" }, { label: "10 ليالي", price: "عند الطلب" }] },
+      { id: "mk32", city: "makkah", name: "الماسة الفائزين", en: "Al Masa Al Faizeen", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "800 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "700 SAR" }, { label: "10 ليالي", price: "18,000 SAR" }] },
+      { id: "mk33", city: "makkah", name: "زوار البيت", en: "Zowar Al Bait", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "550 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
+      { id: "mk34", city: "makkah", name: "سدرة العالمي", en: "Sedra Al Alami", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "450 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
+      { id: "mk35", city: "makkah", name: "ضيافة الرجاء", en: "Diyafat Al Rajaa", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
       { id: "mk36", city: "makkah", name: "العليان جراند", en: "Olayan Grand", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "12,500 SAR" }] },
-      { id: "mk37", city: "makkah", name: "منارة غزة", en: "Manarat Ghazza", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "425 - 500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "13,000 SAR" }] },
-      { id: "mk38", city: "makkah", name: "الإباء", en: "Al Ebaa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "750 - 1,015 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "16,000 - 19,000 SAR" }] },
-      { id: "mk39", city: "makkah", name: "دبل تري العزيزية", en: "DoubleTree Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "325 - 380 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }] },
-      { id: "mk40", city: "makkah", name: "ميدان العزيزية", en: "Midan Al Aziziyah", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "7,000 SAR" }] },
-      { id: "mk41", city: "makkah", name: "هوليداي إن العزيزية", en: "Holiday Inn Al Aziziyah", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }] },
+      { id: "mk37", city: "makkah", name: "منارة غزة", en: "Manarat Ghazza", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "425 - 500 SAR" }, { label: "10 ليالي", price: "13,000 SAR" }] },
+      { id: "mk38", city: "makkah", name: "الإباء", en: "Al Ebaa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "750 - 1,015 SAR" }, { label: "10 ليالي", price: "16,000 - 19,000 SAR" }] },
+      { id: "mk39", city: "makkah", name: "دبل تري العزيزية", en: "DoubleTree Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "325 - 380 SAR" }, { label: "10 ليالي", price: "6,750 SAR" }] },
+      { id: "mk40", city: "makkah", name: "ميدان العزيزية", en: "Midan Al Aziziyah", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "10 ليالي", price: "7,000 SAR" }] },
+      { id: "mk41", city: "makkah", name: "هوليداي إن العزيزية", en: "Holiday Inn Al Aziziyah", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "10 ليالي", price: "6,750 SAR" }] },
       { id: "md1", city: "madinah", name: "أنوار المدينة موفنبيك", en: "Anwar Al Madinah Mövenpick", stars: "★★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "850 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "1,250 - 1,350 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "1,300 - 1,400 SAR" }] },
       { id: "md2", city: "madinah", name: "جراند بلازا المدينة", en: "Grand Plaza Al Madinah", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "2/2 - 17/2 (بالليلة)", price: "725 SAR" }, { label: "17/2 - 23/2 (بالليلة)", price: "680 SAR" }, { label: "23/2 - 27/2 (4 ليالي)", price: "3,300 SAR" }] },
       { id: "md3", city: "madinah", name: "سجى باي وارويك", en: "Saja by Warwick", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "600 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "900 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "950 SAR" }] },
@@ -707,7 +714,6 @@
       document.getElementById('madinahCount').textContent = `${md} فنادق متاحة`;
     }
 
-    // استخراج رسالة الواتساب المخصصة المخزنة مع الباقات (إن وجدت)
     function extractWaMsg(hotel) {
       if (hotel.waMessage) return hotel.waMessage;
       const meta = (hotel.packages || []).find(p => p.label === '__WA_MSG__');
@@ -790,7 +796,6 @@
       }).join('');
     }
 
-    // نافذة الحجز عبر واتساب
     function openBooking(id) {
       selectedHotel = allHotels.find(h => String(h.id) === String(id));
       if (!selectedHotel) return;
@@ -847,7 +852,6 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // الضغط المطول 5 ثوانٍ على شعار قطوف لفتح لوحة الأدمن المخفية
     const brandEl = document.getElementById('qotoufBrand');
     let holdTimer = null;
 
