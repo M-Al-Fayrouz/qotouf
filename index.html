@@ -18,29 +18,19 @@
       --text: #1c2824;
       --muted: #61706b;
       --border: #e3e8e5;
+      --danger: #b9382c;
       --radius: 16px;
       --shadow: 0 8px 28px rgba(12, 38, 31, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
 
     /* Header */
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 18px 24px;
+      padding: 16px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -62,34 +52,70 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
+    .brand-logo-wrap {
+      position: relative;
+      width: 50px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.06);
     }
 
-    .brand-text h1 {
+    .hold-ring {
+      position: absolute;
+      inset: 0;
+      width: 50px;
+      height: 50px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hold-ring circle {
+      fill: none;
+      stroke-width: 3;
+    }
+
+    .hold-ring .ring-bg {
+      stroke: rgba(201, 169, 110, 0.25);
+    }
+
+    .hold-ring .ring-progress {
+      stroke: var(--gold-light);
+      stroke-dasharray: 145;
+      stroke-dashoffset: 145;
+      stroke-linecap: round;
+    }
+
+    .brand.holding .ring-progress {
+      transition: stroke-dashoffset 5s linear;
+      stroke-dashoffset: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease;
     }
 
-    .brand-text span {
-      font-size: 12px;
-      color: var(--gold-light);
-      display: block;
+    .brand.holding .brand-logo {
+      transform: scale(0.94);
     }
+
+    .brand-text h1 { font-size: 21px; font-weight: 800; line-height: 1.2; }
+    .brand-text span { font-size: 12px; color: var(--gold-light); display: block; }
 
     .contact-btn {
       background: var(--gold);
@@ -99,26 +125,13 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 14px;
-      transition: 0.2s ease;
+      transition: 0.2s;
     }
+    .contact-btn:hover { background: var(--gold-light); }
 
-    .contact-btn:hover {
-      background: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    /* Hero / Home Selection */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 48px 20px 60px;
-    }
-
-    .hero-title {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
+    /* Hero */
+    .hero { max-width: 1200px; margin: 0 auto; padding: 48px 20px 60px; }
+    .hero-title { text-align: center; margin-bottom: 36px; }
     .hero-title .badge {
       display: inline-block;
       background: rgba(201, 169, 110, 0.18);
@@ -130,27 +143,10 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
+    .hero-title h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+    .hero-title p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0 auto; }
 
-    .hero-title h2 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .hero-title p {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .city-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
+    .city-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
     .city-card {
       position: relative;
       height: 360px;
@@ -161,23 +157,9 @@
       border: 3px solid transparent;
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
-
-    .city-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-    }
-
-    .city-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .city-card:hover img {
-      transform: scale(1.06);
-    }
-
+    .city-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .city-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .city-card:hover img { transform: scale(1.06); }
     .city-overlay {
       position: absolute;
       inset: 0;
@@ -188,8 +170,7 @@
       padding: 28px;
       color: #fff;
     }
-
-    .city-overlay .count-tag {
+    .count-tag {
       display: inline-block;
       width: fit-content;
       background: var(--gold);
@@ -200,26 +181,11 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
+    .city-overlay h3 { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+    .city-overlay p { font-size: 15px; color: #e4ebe8; }
 
-    .city-overlay h3 {
-      font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .city-overlay p {
-      font-size: 15px;
-      color: #e4ebe8;
-    }
-
-    /* Hotels View */
-    .hotels-section {
-      display: none;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
+    /* Hotels Section */
+    .hotels-section { display: none; max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
     .section-topbar {
       display: flex;
       align-items: center;
@@ -228,7 +194,6 @@
       flex-wrap: wrap;
       margin-bottom: 24px;
     }
-
     .back-btn {
       background: #fff;
       color: var(--primary);
@@ -238,28 +203,13 @@
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      transition: 0.2s;
     }
-
-    .back-btn:hover {
-      border-color: var(--primary);
-      background: #eef3f1;
-    }
-
-    .city-heading h2 {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .city-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
+    .back-btn:hover { border-color: var(--primary); background: #eef3f1; }
+    .city-heading h2 { font-size: 28px; font-weight: 800; color: var(--primary-dark); }
+    .city-heading p { color: var(--muted); font-size: 14px; }
     .search-bar {
       width: 100%;
-      max-width: 380px;
+      max-width: 340px;
       padding: 10px 16px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
@@ -267,17 +217,9 @@
       outline: none;
       background: #fff;
     }
+    .search-bar:focus { border-color: var(--gold); }
 
-    .search-bar:focus {
-      border-color: var(--gold);
-    }
-
-    .hotels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 22px;
-    }
-
+    .hotels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .hotel-card {
       background: var(--card);
       border-radius: var(--radius);
@@ -288,25 +230,9 @@
       flex-direction: column;
       transition: 0.25s ease;
     }
-
-    .hotel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .hotel-img-wrap {
-      position: relative;
-      height: 205px;
-      overflow: hidden;
-      background: #dfe5e2;
-    }
-
-    .hotel-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .hotel-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .hotel-img-wrap { position: relative; height: 210px; overflow: hidden; background: #dfe5e2; }
+    .hotel-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .hotel-stars {
       position: absolute;
       top: 12px;
@@ -318,27 +244,9 @@
       font-size: 12px;
       font-weight: 700;
     }
-
-    .hotel-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .hotel-name {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .hotel-en {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
+    .hotel-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .hotel-name { font-size: 19px; font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+    .hotel-en { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .nights-box {
       background: #f3f6f4;
       border-radius: 12px;
@@ -348,7 +256,6 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .night-row {
       display: flex;
       justify-content: space-between;
@@ -356,49 +263,168 @@
       font-size: 13px;
       border-bottom: 1px dashed #d6dfdb;
       padding-bottom: 5px;
+      gap: 8px;
     }
+    .night-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .night-label { font-weight: 700; color: var(--primary); }
+    .night-price { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 
-    .night-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .night-label {
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .night-price {
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .hotel-footer {
+    .book-btn {
       margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .wa-btn {
       width: 100%;
-      text-align: center;
+      border: none;
       background: var(--primary);
       color: #fff;
-      text-decoration: none;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 14px;
+      cursor: pointer;
       transition: 0.2s;
     }
+    .book-btn:hover { background: #1d5747; }
 
-    .wa-btn:hover {
-      background: #1d5747;
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 38, 31, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .modal.wide { max-width: 900px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+    .close-btn {
+      background: #f0f3f1;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text);
     }
 
-    /* Footer */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .counter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+    .counter-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #eef3f1;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-primary:hover { background: #1d5747; }
+    .btn-gold { background: var(--gold); color: var(--primary-dark); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-danger { background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; width: auto; }
+
+    /* Admin List */
+    .admin-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-list { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafbfa;
+      flex-wrap: wrap;
+    }
+    .admin-item-info { display: flex; align-items: center; gap: 10px; }
+    .admin-item-info img { width: 52px; height: 42px; object-fit: cover; border-radius: 8px; }
+    .admin-pkg-row { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+
+    .status-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 2000;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: none;
+    }
+
     footer {
       background: var(--primary-dark);
       color: #dce5e1;
@@ -407,21 +433,22 @@
       margin-top: 40px;
       font-size: 14px;
     }
-
-    footer a {
-      color: var(--gold-light);
-      text-decoration: none;
-      font-weight: 700;
-    }
+    footer a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Header (اضغط ضغطة مطولة 5 ثوانٍ على شعار قطوف لفتح لوحة الأدمن المخفية) -->
   <header>
     <div class="nav-container">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-logo">ق</div>
+      <div class="brand" id="qotoufBrand" title="قطوف">
+        <div class="brand-logo-wrap">
+          <svg class="hold-ring" viewBox="0 0 50 50">
+            <circle class="ring-bg" cx="25" cy="25" r="23"></circle>
+            <circle class="ring-progress" cx="25" cy="25" r="23"></circle>
+          </svg>
+          <div class="brand-logo">ق</div>
+        </div>
         <div class="brand-text">
           <h1>QOTOUF | قطوف</h1>
           <span>حجوزات فنادق رمضان 1448 هـ / 2027</span>
@@ -431,16 +458,15 @@
     </div>
   </header>
 
-  <!-- Home View (Two Big Boxes: Makkah & Madinah) -->
+  <!-- Home View -->
   <main id="homeView" class="hero">
     <div class="hero-title">
       <span class="badge">موسم رمضان الكريم 1448 هـ - 2027</span>
       <h2>اختر وجهتك الآن</h2>
-      <p>استعرض جميع الفنادق المتوفرة في مكة المكرمة والمدينة المنورة مع عدد الليالي المتاحة والأسعار بالريال السعودي.</p>
+      <p>استعرض الفنادق المتوفرة في مكة المكرمة والمدينة المنورة مع الصور، عدد الليالي، والأسعار بالريال السعودي.</p>
     </div>
 
     <div class="city-grid">
-      <!-- Makkah Box -->
       <div class="city-card" onclick="openCity('makkah')">
         <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80" alt="مكة المكرمة">
         <div class="city-overlay">
@@ -450,7 +476,6 @@
         </div>
       </div>
 
-      <!-- Madinah Box -->
       <div class="city-card" onclick="openCity('madinah')">
         <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80" alt="المدينة المنورة">
         <div class="city-overlay">
@@ -469,16 +494,135 @@
         <button class="back-btn" onclick="goHome()">→ الرئيسية</button>
         <div class="city-heading">
           <h2 id="cityTitle">فنادق مكة المكرمة</h2>
-          <p id="citySubtitle">جميع الأسعار بالريال السعودي (SAR) وقد تخضع للتأكيد حسب التوافر.</p>
+          <p>جميع الأسعار بالريال السعودي (SAR) وقد تخضع للتأكيد حسب التوافر.</p>
         </div>
       </div>
       <input type="text" id="searchInput" class="search-bar" placeholder="ابحث باسم الفندق..." oninput="filterHotels()">
     </div>
-
     <div id="hotelsGrid" class="hotels-grid"></div>
   </section>
 
-  <!-- Footer -->
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="bookingHotelTitle">طلب حجز فندق</h3>
+        <button class="close-btn" onclick="closeModal('bookingModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>عدد الأشخاص</label>
+        <div class="counter-box">
+          <button type="button" class="counter-btn" onclick="changeGuests(-1)">−</button>
+          <strong id="guestsCount" style="font-size:18px;">2</strong>
+          <button type="button" class="counter-btn" onclick="changeGuests(1)">+</button>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>تاريخ الدخول</label>
+          <input type="date" id="checkIn" onchange="calcNights()">
+        </div>
+        <div class="form-group">
+          <label>تاريخ الخروج</label>
+          <input type="date" id="checkOut" onchange="calcNights()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عدد الليالي</label>
+        <input type="number" id="nightsCount" min="1" value="4">
+      </div>
+      <div class="form-group">
+        <label>ملاحظات إضافية (اختياري)</label>
+        <textarea id="bookingNotes" rows="2" placeholder="مثلاً: إطلالة على الحرم، إفطار وسحور..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="sendWhatsAppBooking()">إرسال طلب الحجز عبر واتساب</button>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-header">
+        <h3>دخول الإدارة</h3>
+        <button class="close-btn" onclick="closeModal('passwordModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>أدخل كلمة المرور</label>
+        <input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') verifyAdmin()">
+      </div>
+      <button class="btn-primary" onclick="verifyAdmin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3>لوحة تحكم قطوف (متصلة بـ Google Sheets)</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+      </div>
+
+      <div id="adminListView">
+        <div class="admin-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary btn-sm" onclick="openHotelEditor()">+ إضافة فندق جديد</button>
+            <button class="btn-primary btn-sm btn-gold" onclick="seedSheet()">رفع جميع الفنادق للشيت</button>
+          </div>
+          <select id="adminCityFilter" onchange="renderAdminList()" style="padding:7px 12px; border-radius:10px; border:1.5px solid var(--border);">
+            <option value="all">كل المدن</option>
+            <option value="makkah">مكة المكرمة</option>
+            <option value="madinah">المدينة المنورة</option>
+          </select>
+        </div>
+        <div class="admin-list" id="adminList"></div>
+      </div>
+
+      <div id="adminEditorView" style="display:none;">
+        <button class="back-btn" style="margin-bottom:14px;" onclick="showAdminList()">→ العودة للقائمة</button>
+        <input type="hidden" id="editId">
+        <div class="row-2">
+          <div class="form-group">
+            <label>المدينة</label>
+            <select id="editCity">
+              <option value="makkah">مكة المكرمة</option>
+              <option value="madinah">المدينة المنورة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التقييم (النجوم)</label>
+            <input type="text" id="editStars" placeholder="★★★★★">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>اسم الفندق (بالعربي)</label>
+            <input type="text" id="editName">
+          </div>
+          <div class="form-group">
+            <label>اسم الفندق (بالإنجليزية)</label>
+            <input type="text" id="editEn">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>رابط صورة الفندق</label>
+          <input type="url" id="editImage" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>رسالة واتساب المخصصة لهذا الفندق (اختياري - اتركها فارغة للرسالة التلقائية)</label>
+          <textarea id="editWaMsg" rows="2" placeholder="مثلاً: السلام عليكم، أرغب في حجز فندق..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>الباقات والأسعار والليالي</label>
+          <div id="packagesEditor"></div>
+          <button type="button" class="back-btn" style="font-size:13px; padding:6px 12px;" onclick="addPackageRow()">+ إضافة فترة / سعر</button>
+        </div>
+        <button class="btn-primary" id="saveHotelBtn" onclick="saveHotelToSheet()">حفظ التعديلات في قاعدة البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-toast" id="toast"></div>
+
   <footer>
     <p><strong>QOTOUF | قطوف</strong> — حجوزات فنادق مكة المكرمة والمدينة المنورة (رمضان 1448 هـ / 2027)</p>
     <p style="margin-top:6px;">
@@ -488,516 +632,107 @@
   </footer>
 
   <script>
-    // استبدل رابط image بأي صورة حقيقية للفندق على أرض الواقع
+    const API_URL = "https://script.google.com/macros/s/AKfycbxsucJvPiF3o-S7G10ngx3V4BBKlosg7EQk3kpK6HKOHR6rcEbUzcnsfDA_Vk8A1Jy01Q/exec";
+    const WA_NUMBER = "966565893917";
     const DEFAULT_MAKKAH_IMG = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80";
     const DEFAULT_MADINAH_IMG = "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80";
 
-    const hotelsData = {
-      makkah: [
-        {
-          name: "المروة ريحان",
-          en: "Al Marwa Rayhaan Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }
-          ]
-        },
-        {
-          name: "موفنبيك برج هاجر",
-          en: "Mövenpick Hajar Tower Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,030 - 2,450 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "44,000 SAR" }
-          ]
-        },
-        {
-          name: "بولمان زمزم مكة",
-          en: "Pullman ZamZam Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "2,000 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "43,000 SAR" }
-          ]
-        },
-        {
-          name: "برج الصفوة 1",
-          en: "Safwa Tower 1",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 2,250 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }
-          ]
-        },
-        {
-          name: "روتانا جبل عمر",
-          en: "Rotana Jabal Omar",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 1,950 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }
-          ]
-        },
-        {
-          name: "فيرمونت برج الساعة",
-          en: "Fairmont Clock Tower",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "2,450 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,700 - 3,350 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "76,000 SAR" }
-          ]
-        },
-        {
-          name: "سويس أوتيل مكة",
-          en: "Swissôtel Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "2,150 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,250 - 2,550 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }
-          ]
-        },
-        {
-          name: "سويس أوتيل المقام",
-          en: "Swissôtel Al Maqam",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "2,100 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "2,150 - 2,500 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "45,000 SAR" }
-          ]
-        },
-        {
-          name: "العنوان جبل عمر",
-          en: "Address Jabal Omar",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 26/2 (بالليلة)", price: "1,700 - 1,800 SAR" },
-            { label: "العشر الأواخر - إفطار (10 ليالي)", price: "31,000 SAR" },
-            { label: "العشر الأواخر - إقامة كاملة (10 ليالي)", price: "35,000 SAR" }
-          ]
-        },
-        {
-          name: "أنجم مكة",
-          en: "Anjum Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "1,475 - 1,650 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "28,000 SAR" }
-          ]
-        },
-        {
-          name: "برج الصفوة 3",
-          en: "Safwa Tower 3",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 11/2 (بالليلة)", price: "1,750 SAR" },
-            { label: "11/2 - 27/2 (بالليلة)", price: "1,850 - 2,400 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }
-          ]
-        },
-        {
-          name: "برستيج أجياد",
-          en: "Prestige Ajyad",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "1,350 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "1,250 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "26,000 SAR" }
-          ]
-        },
-        {
-          name: "أزكا الصفا",
-          en: "Azka Al Safa",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "1,250 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "1,150 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "20,000 SAR" }
-          ]
-        },
-        {
-          name: "الماسة جراند",
-          en: "Al Masa Grand",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "850 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "750 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "19,000 SAR" }
-          ]
-        },
-        {
-          name: "ميسان المشاعر",
-          en: "Maysan Al Mashaer",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "950 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "975 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "21,500 SAR" }
-          ]
-        },
-        {
-          name: "ميسان المقام",
-          en: "Maysan Al Maqam",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "770 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "800 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "17,100 SAR" }
-          ]
-        },
-        {
-          name: "فور بوينتس النسيم",
-          en: "Four Points Al Naseem",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "330 - 400 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "7,500 SAR" }
-          ]
-        },
-        {
-          name: "فوكو مكة",
-          en: "voco Makkah",
-          stars: "★★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 26/2 (بالليلة)", price: "375 - 475 SAR" },
-            { label: "27/2 - 3/3 (4 ليالي)", price: "4,200 SAR" },
-            { label: "3/3 - 7/3 (4 ليالي)", price: "6,150 SAR" },
-            { label: "7/3 - 9/3 (ليلتان)", price: "2,000 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "10,800 SAR" }
-          ]
-        },
-        {
-          name: "نوفوتيل ذاخر",
-          en: "Novotel Thakher",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "280 - 330 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "6,000 SAR" }
-          ]
-        },
-        {
-          name: "ندى أجياد",
-          en: "Nada Ajyad",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "15,000 SAR" }
-          ]
-        },
-        {
-          name: "واحة أجياد",
-          en: "Waha Ajyad",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,500 SAR" }
-          ]
-        },
-        {
-          name: "العليان الذهبي",
-          en: "Olayan Golden",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }
-          ]
-        },
-        {
-          name: "فجر البديع 4",
-          en: "Fajar Badea 4",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "400 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "420 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "9,000 SAR" }
-          ]
-        },
-        {
-          name: "وينر إن أجياد",
-          en: "Winner Inn Ajyad",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "530 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "575 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }
-          ]
-        },
-        {
-          name: "أبراج نوازي",
-          en: "Nawazi Towers",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "350 - 425 SAR" },
-            { label: "شهر كامل (29 ليلة)", price: "15,450 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "10,500 SAR" }
-          ]
-        },
-        {
-          name: "فيوليت العزيزية",
-          en: "Violet Al Aziziyah",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "280 - 350 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "6,500 SAR" }
-          ]
-        },
-        {
-          name: "سنود أجياد",
-          en: "Snood Ajyad",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "700 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "650 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "16,500 SAR" }
-          ]
-        },
-        {
-          name: "بدر الماسة",
-          en: "Badr Al Masa",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "13,500 SAR" }
-          ]
-        },
-        {
-          name: "سنود الريان",
-          en: "Snood Al Rayan",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "3/2 - 15/3 (باقة 40 ليلة)", price: "13,500 SAR" }
-          ]
-        },
-        {
-          name: "منازل أجياد",
-          en: "Manazel Ajyad",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "600 - 900 SAR" },
-            { label: "29 ليلة (ثلاثي/رباعي)", price: "23,950 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,500 - 18,500 SAR" }
-          ]
-        },
-        {
-          name: "سيف المجد",
-          en: "Saif Al Majd",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "470 SAR" },
-            { label: "العشر الأواخر", price: "عند الطلب" }
-          ]
-        },
-        {
-          name: "الماسة الفائزين",
-          en: "Al Masa Al Faizeen",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "800 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "700 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "18,000 SAR" }
-          ]
-        },
-        {
-          name: "زوار البيت",
-          en: "Zowar Al Bait",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "550 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }
-          ]
-        },
-        {
-          name: "سدرة العالمي (تارا أجياد سابقاً)",
-          en: "Sedra Al Alami",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "450 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }
-          ]
-        },
-        {
-          name: "ضيافة الرجاء",
-          en: "Diyafat Al Rajaa",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" },
-            { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }
-          ]
-        },
-        {
-          name: "العليان جراند",
-          en: "Olayan Grand",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "3/2 - 15/3 (باقة 40 ليلة)", price: "12,500 SAR" }
-          ]
-        },
-        {
-          name: "منارة غزة",
-          en: "Manarat Ghazza",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "425 - 500 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "13,000 SAR" }
-          ]
-        },
-        {
-          name: "الإباء",
-          en: "Al Ebaa",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 26/2 (بالليلة)", price: "750 - 1,015 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "16,000 - 19,000 SAR" }
-          ]
-        },
-        {
-          name: "دبل تري العزيزية",
-          en: "DoubleTree Al Aziziyah",
-          stars: "★★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 26/2 (بالليلة)", price: "325 - 380 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }
-          ]
-        },
-        {
-          name: "ميدان العزيزية",
-          en: "Midan Al Aziziyah",
-          stars: "★★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "7,000 SAR" }
-          ]
-        },
-        {
-          name: "هوليداي إن العزيزية",
-          en: "Holiday Inn Al Aziziyah",
-          stars: "★★",
-          image: DEFAULT_MAKKAH_IMG,
-          packages: [
-            { label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" },
-            { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }
-          ]
-        }
-      ],
-      madinah: [
-        {
-          name: "أنوار المدينة موفنبيك",
-          en: "Anwar Al Madinah Mövenpick",
-          stars: "★★★★★",
-          image: DEFAULT_MADINAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "850 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "1,250 - 1,350 SAR" },
-            { label: "27/2 - 9/3 (بالليلة)", price: "1,300 - 1,400 SAR" }
-          ]
-        },
-        {
-          name: "جراند بلازا المدينة",
-          en: "Grand Plaza Al Madinah",
-          stars: "★★★★",
-          image: DEFAULT_MADINAH_IMG,
-          packages: [
-            { label: "2/2 - 17/2 (بالليلة)", price: "725 SAR" },
-            { label: "17/2 - 23/2 (بالليلة)", price: "680 SAR" },
-            { label: "23/2 - 27/2 (4 ليالي)", price: "3,300 SAR" }
-          ]
-        },
-        {
-          name: "سجى باي وارويك",
-          en: "Saja by Warwick",
-          stars: "★★★★",
-          image: DEFAULT_MADINAH_IMG,
-          packages: [
-            { label: "8/2 - 23/2 (بالليلة)", price: "600 SAR" },
-            { label: "23/2 - 27/2 (بالليلة)", price: "900 SAR" },
-            { label: "27/2 - 9/3 (بالليلة)", price: "950 SAR" }
-          ]
-        },
-        {
-          name: "وينر إن الخير",
-          en: "Winner Inn Al Khair",
-          stars: "★★★",
-          image: DEFAULT_MADINAH_IMG,
-          packages: [
-            { label: "2/2 - 17/2 (بالليلة)", price: "700 SAR" },
-            { label: "17/2 - 23/2 (بالليلة)", price: "650 SAR" },
-            { label: "23/2 - 27/2 (4 ليالي)", price: "3,200 SAR" }
-          ]
-        },
-        {
-          name: "فندق أوديست",
-          en: "Odest Hotel",
-          stars: "★★",
-          image: DEFAULT_MADINAH_IMG,
-          packages: [
-            { label: "2/2 - 17/2 (بالليلة)", price: "600 SAR" },
-            { label: "17/2 - 23/2 (بالليلة)", price: "550 SAR" },
-            { label: "23/2 - 27/2 (4 ليالي)", price: "3,000 SAR" },
-            { label: "27/2 - 9/3 (بالليلة)", price: "620 SAR" }
-          ]
-        }
-      ]
-    };
+    // البيانات الافتراضية من ملف PDF (تُستخدم كنسخة أولية ولرفعها للشيت)
+    const INITIAL_HOTELS = [
+      { id: "mk1", city: "makkah", name: "المروة ريحان", en: "Al Marwa Rayhaan Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }] },
+      { id: "mk2", city: "makkah", name: "موفنبيك برج هاجر", en: "Mövenpick Hajar Tower Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,030 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "44,000 SAR" }] },
+      { id: "mk3", city: "makkah", name: "بولمان زمزم مكة", en: "Pullman ZamZam Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,000 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "43,000 SAR" }] },
+      { id: "mk4", city: "makkah", name: "برج الصفوة 1", en: "Safwa Tower 1", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 2,250 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
+      { id: "mk5", city: "makkah", name: "روتانا جبل عمر", en: "Rotana Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,650 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,800 - 1,950 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
+      { id: "mk6", city: "makkah", name: "فيرمونت برج الساعة", en: "Fairmont Clock Tower", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,450 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,700 - 3,350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "76,000 SAR" }] },
+      { id: "mk7", city: "makkah", name: "سويس أوتيل مكة", en: "Swissôtel Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,150 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,250 - 2,550 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "48,000 SAR" }] },
+      { id: "mk8", city: "makkah", name: "سويس أوتيل المقام", en: "Swissôtel Al Maqam", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,100 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,150 - 2,500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "45,000 SAR" }] },
+      { id: "mk9", city: "makkah", name: "العنوان جبل عمر", en: "Address Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "1,700 - 1,800 SAR" }, { label: "العشر الأواخر - إفطار (10 ليالي)", price: "31,000 SAR" }, { label: "العشر الأواخر - كامل (10 ليالي)", price: "35,000 SAR" }] },
+      { id: "mk10", city: "makkah", name: "أنجم مكة", en: "Anjum Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "1,475 - 1,650 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "28,000 SAR" }] },
+      { id: "mk11", city: "makkah", name: "برج الصفوة 3", en: "Safwa Tower 3", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,750 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,850 - 2,400 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "37,000 SAR" }] },
+      { id: "mk12", city: "makkah", name: "برستيج أجياد", en: "Prestige Ajyad", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,350 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,250 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "26,000 SAR" }] },
+      { id: "mk13", city: "makkah", name: "أزكا الصفا", en: "Azka Al Safa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,250 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,150 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "20,000 SAR" }] },
+      { id: "mk14", city: "makkah", name: "الماسة جراند", en: "Al Masa Grand", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "850 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "750 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "19,000 SAR" }] },
+      { id: "mk15", city: "makkah", name: "ميسان المشاعر", en: "Maysan Al Mashaer", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "950 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "975 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "21,500 SAR" }] },
+      { id: "mk16", city: "makkah", name: "ميسان المقام", en: "Maysan Al Maqam", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "770 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "800 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "17,100 SAR" }] },
+      { id: "mk17", city: "makkah", name: "فور بوينتس النسيم", en: "Four Points Al Naseem", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "330 - 400 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "7,500 SAR" }] },
+      { id: "mk18", city: "makkah", name: "فوكو مكة", en: "voco Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "375 - 475 SAR" }, { label: "27/2 - 3/3 (4 ليالي)", price: "4,200 SAR" }, { label: "3/3 - 7/3 (4 ليالي)", price: "6,150 SAR" }, { label: "7/3 - 9/3 (ليلتان)", price: "2,000 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "10,800 SAR" }] },
+      { id: "mk19", city: "makkah", name: "نوفوتيل ذاخر", en: "Novotel Thakher", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 330 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,000 SAR" }] },
+      { id: "mk20", city: "makkah", name: "ندى أجياد", en: "Nada Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "15,000 SAR" }] },
+      { id: "mk21", city: "makkah", name: "واحة أجياد", en: "Waha Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,500 SAR" }] },
+      { id: "mk22", city: "makkah", name: "العليان الذهبي", en: "Olayan Golden", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk23", city: "makkah", name: "فجر البديع 4", en: "Fajar Badea 4", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "400 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "420 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "9,000 SAR" }] },
+      { id: "mk24", city: "makkah", name: "وينر إن أجياد", en: "Winner Inn Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "530 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "575 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk25", city: "makkah", name: "أبراج نوازي", en: "Nawazi Towers", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "350 - 425 SAR" }, { label: "29 ليلة", price: "15,450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "10,500 SAR" }] },
+      { id: "mk26", city: "makkah", name: "فيوليت العزيزية", en: "Violet Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,500 SAR" }] },
+      { id: "mk27", city: "makkah", name: "سنود أجياد", en: "Snood Ajyad", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "700 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "650 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "16,500 SAR" }] },
+      { id: "mk28", city: "makkah", name: "بدر الماسة", en: "Badr Al Masa", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "13,500 SAR" }] },
+      { id: "mk29", city: "makkah", name: "سنود الريان", en: "Snood Al Rayan", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "13,500 SAR" }] },
+      { id: "mk30", city: "makkah", name: "منازل أجياد", en: "Manazel Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "600 - 900 SAR" }, { label: "29 ليلة", price: "23,950 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,500 - 18,500 SAR" }] },
+      { id: "mk31", city: "makkah", name: "سيف المجد", en: "Saif Al Majd", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "470 SAR" }, { label: "العشر الأواخر", price: "عند الطلب" }] },
+      { id: "mk32", city: "makkah", name: "الماسة الفائزين", en: "Al Masa Al Faizeen", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "800 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "700 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "18,000 SAR" }] },
+      { id: "mk33", city: "makkah", name: "زوار البيت", en: "Zowar Al Bait", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "550 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk34", city: "makkah", name: "سدرة العالمي", en: "Sedra Al Alami", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "450 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk35", city: "makkah", name: "ضيافة الرجاء", en: "Diyafat Al Rajaa", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "14,000 SAR" }] },
+      { id: "mk36", city: "makkah", name: "العليان جراند", en: "Olayan Grand", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "12,500 SAR" }] },
+      { id: "mk37", city: "makkah", name: "منارة غزة", en: "Manarat Ghazza", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "425 - 500 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "13,000 SAR" }] },
+      { id: "mk38", city: "makkah", name: "الإباء", en: "Al Ebaa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "750 - 1,015 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "16,000 - 19,000 SAR" }] },
+      { id: "mk39", city: "makkah", name: "دبل تري العزيزية", en: "DoubleTree Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "325 - 380 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }] },
+      { id: "mk40", city: "makkah", name: "ميدان العزيزية", en: "Midan Al Aziziyah", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "7,000 SAR" }] },
+      { id: "mk41", city: "makkah", name: "هوليداي إن العزيزية", en: "Holiday Inn Al Aziziyah", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "العشر الأواخر (10 ليالي)", price: "6,750 SAR" }] },
+      { id: "md1", city: "madinah", name: "أنوار المدينة موفنبيك", en: "Anwar Al Madinah Mövenpick", stars: "★★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "850 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "1,250 - 1,350 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "1,300 - 1,400 SAR" }] },
+      { id: "md2", city: "madinah", name: "جراند بلازا المدينة", en: "Grand Plaza Al Madinah", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "2/2 - 17/2 (بالليلة)", price: "725 SAR" }, { label: "17/2 - 23/2 (بالليلة)", price: "680 SAR" }, { label: "23/2 - 27/2 (4 ليالي)", price: "3,300 SAR" }] },
+      { id: "md3", city: "madinah", name: "سجى باي وارويك", en: "Saja by Warwick", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "600 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "900 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "950 SAR" }] },
+      { id: "md4", city: "madinah", name: "وينر إن الخير", en: "Winner Inn Al Khair", stars: "★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "2/2 - 17/2 (بالليلة)", price: "700 SAR" }, { label: "17/2 - 23/2 (بالليلة)", price: "650 SAR" }, { label: "23/2 - 27/2 (4 ليالي)", price: "3,200 SAR" }] },
+      { id: "md5", city: "madinah", name: "فندق أوديست", en: "Odest Hotel", stars: "★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "2/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 23/2 (بالليلة)", price: "550 SAR" }, { label: "23/2 - 27/2 (4 ليالي)", price: "3,000 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "620 SAR" }] }
+    ];
 
+    let allHotels = [...INITIAL_HOTELS];
     let currentCity = 'makkah';
+    let selectedHotel = null;
+    let adminPassword = '';
+    let guests = 2;
 
-    document.getElementById('makkahCount').textContent = `${hotelsData.makkah.length} فندق متاح`;
-    document.getElementById('madinahCount').textContent = `${hotelsData.madinah.length} فنادق متاحة`;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    function updateCounts() {
+      const mk = allHotels.filter(h => h.city === 'makkah').length;
+      const md = allHotels.filter(h => h.city === 'madinah').length;
+      document.getElementById('makkahCount').textContent = `${mk} فندق متاح`;
+      document.getElementById('madinahCount').textContent = `${md} فنادق متاحة`;
+    }
+
+    // استخراج رسالة الواتساب المخصصة المخزنة مع الباقات (إن وجدت)
+    function extractWaMsg(hotel) {
+      if (hotel.waMessage) return hotel.waMessage;
+      const meta = (hotel.packages || []).find(p => p.label === '__WA_MSG__');
+      return meta ? meta.price : '';
+    }
+
+    function visiblePackages(hotel) {
+      return (hotel.packages || []).filter(p => p.label !== '__WA_MSG__');
+    }
+
+    async function loadFromSheet() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.hotels) && data.hotels.length > 0) {
+          allHotels = data.hotels;
+          updateCounts();
+          if (document.getElementById('hotelsView').style.display === 'block') {
+            filterHotels();
+          }
+        }
+      } catch (e) {
+        console.log('استخدام النسخة المحلية مؤقتاً');
+      }
+    }
 
     function openCity(city) {
       currentCity = city;
@@ -1005,7 +740,7 @@
       document.getElementById('hotelsView').style.display = 'block';
       document.getElementById('searchInput').value = '';
       document.getElementById('cityTitle').textContent = city === 'makkah' ? 'فنادق مكة المكرمة' : 'فنادق المدينة المنورة';
-      renderHotels(hotelsData[city]);
+      filterHotels();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1015,16 +750,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function filterHotels() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = allHotels.filter(h =>
+        h.city === currentCity &&
+        ((h.name || '').toLowerCase().includes(q) || (h.en || '').toLowerCase().includes(q))
+      );
+      renderHotels(list);
+    }
+
     function renderHotels(list) {
       const grid = document.getElementById('hotelsGrid');
       if (!list.length) {
         grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted);">لا توجد فنادق مطابقة للبحث.</p>`;
         return;
       }
-
       grid.innerHTML = list.map(hotel => {
-        const msg = encodeURIComponent(`السلام عليكم، أرغب في الاستفسار عن حجز فندق ${hotel.name} (${hotel.en}) في ${currentCity === 'makkah' ? 'مكة المكرمة' : 'المدينة المنورة'} - رمضان 1448 هـ.`);
-        const pkgs = hotel.packages.map(p => `
+        const pkgs = visiblePackages(hotel).map(p => `
           <div class="night-row">
             <span class="night-label">${p.label}</span>
             <span class="night-price">${p.price}</span>
@@ -1034,29 +776,279 @@
         return `
           <article class="hotel-card">
             <div class="hotel-img-wrap">
-              <img src="${hotel.image}" alt="${hotel.name}" loading="lazy">
-              <span class="hotel-stars">${hotel.stars}</span>
+              <img src="${hotel.image || (hotel.city === 'makkah' ? DEFAULT_MAKKAH_IMG : DEFAULT_MADINAH_IMG)}" alt="${hotel.name}" loading="lazy">
+              <span class="hotel-stars">${hotel.stars || '★★★★'}</span>
             </div>
             <div class="hotel-body">
               <h3 class="hotel-name">${hotel.name}</h3>
               <div class="hotel-en">${hotel.en}</div>
               <div class="nights-box">${pkgs}</div>
-              <div class="hotel-footer">
-                <a class="wa-btn" href="https://wa.me/966565893917?text=${msg}" target="_blank">احجز الآن عبر واتساب</a>
-              </div>
+              <button class="book-btn" onclick="openBooking('${hotel.id}')">احجز الآن عبر واتساب</button>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function filterHotels() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = hotelsData[currentCity].filter(h =>
-        h.name.toLowerCase().includes(q) || h.en.toLowerCase().includes(q)
-      );
-      renderHotels(filtered);
+    // نافذة الحجز عبر واتساب
+    function openBooking(id) {
+      selectedHotel = allHotels.find(h => String(h.id) === String(id));
+      if (!selectedHotel) return;
+      guests = 2;
+      document.getElementById('guestsCount').textContent = guests;
+      document.getElementById('bookingHotelTitle').textContent = `حجز: ${selectedHotel.name}`;
+      document.getElementById('checkIn').value = '';
+      document.getElementById('checkOut').value = '';
+      document.getElementById('nightsCount').value = 4;
+      document.getElementById('bookingNotes').value = '';
+      document.getElementById('bookingModal').classList.add('open');
     }
+
+    function changeGuests(delta) {
+      guests = Math.max(1, guests + delta);
+      document.getElementById('guestsCount').textContent = guests;
+    }
+
+    function calcNights() {
+      const inVal = document.getElementById('checkIn').value;
+      const outVal = document.getElementById('checkOut').value;
+      if (inVal && outVal) {
+        const diff = Math.round((new Date(outVal) - new Date(inVal)) / (1000 * 60 * 60 * 24));
+        if (diff > 0) document.getElementById('nightsCount').value = diff;
+      }
+    }
+
+    function sendWhatsAppBooking() {
+      if (!selectedHotel) return;
+      const inDate = document.getElementById('checkIn').value || 'غير محدد';
+      const outDate = document.getElementById('checkOut').value || 'غير محدد';
+      const nights = document.getElementById('nightsCount').value || 'غير محدد';
+      const notes = document.getElementById('bookingNotes').value.trim();
+      const customMsg = extractWaMsg(selectedHotel);
+      const cityName = selectedHotel.city === 'makkah' ? 'مكة المكرمة' : 'المدينة المنورة';
+
+      let message = customMsg
+        ? `${customMsg}\n`
+        : `السلام عليكم ورحمة الله وبركاته،\nأرغب في طلب حجز عبر *قطوف | QOTOUF*:\n`;
+
+      message += `\n🏨 *الفندق:* ${selectedHotel.name} (${selectedHotel.en})`;
+      message += `\n📍 *المدينة:* ${cityName}`;
+      message += `\n👥 *عدد الأشخاص:* ${guests}`;
+      message += `\n🌙 *عدد الليالي:* ${nights}`;
+      message += `\n📅 *من تاريخ:* ${inDate}`;
+      message += `\n📅 *إلى تاريخ:* ${outDate}`;
+      if (notes) message += `\n📝 *ملاحظات:* ${notes}`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+      closeModal('bookingModal');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // الضغط المطول 5 ثوانٍ على شعار قطوف لفتح لوحة الأدمن المخفية
+    const brandEl = document.getElementById('qotoufBrand');
+    let holdTimer = null;
+
+    function startHold(e) {
+      if (e.button && e.button !== 0) return;
+      brandEl.classList.add('holding');
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        brandEl.classList.remove('holding');
+        if (navigator.vibrate) navigator.vibrate(40);
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('passwordModal').classList.add('open');
+      }, 5000);
+    }
+
+    function cancelHold() {
+      brandEl.classList.remove('holding');
+      clearTimeout(holdTimer);
+    }
+
+    brandEl.addEventListener('pointerdown', startHold);
+    brandEl.addEventListener('pointerup', cancelHold);
+    brandEl.addEventListener('pointerleave', cancelHold);
+    brandEl.addEventListener('pointercancel', cancelHold);
+    brandEl.addEventListener('contextmenu', e => e.preventDefault());
+
+    function verifyAdmin() {
+      const pass = document.getElementById('adminPassInput').value.trim();
+      if (pass === '23110205') {
+        adminPassword = pass;
+        closeModal('passwordModal');
+        document.getElementById('adminModal').classList.add('open');
+        showAdminList();
+      } else {
+        showToast('كلمة المرور غير صحيحة');
+      }
+    }
+
+    function showAdminList() {
+      document.getElementById('adminEditorView').style.display = 'none';
+      document.getElementById('adminListView').style.display = 'block';
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const filter = document.getElementById('adminCityFilter').value;
+      const list = allHotels.filter(h => filter === 'all' || h.city === filter);
+      document.getElementById('adminList').innerHTML = list.map(h => `
+        <div class="admin-item">
+          <div class="admin-item-info">
+            <img src="${h.image || (h.city === 'makkah' ? DEFAULT_MAKKAH_IMG : DEFAULT_MADINAH_IMG)}" alt="">
+            <div>
+              <strong>${h.name}</strong>
+              <div style="font-size:12px; color:var(--muted);">${h.city === 'makkah' ? 'مكة' : 'المدينة'} — ${h.stars || ''}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-primary btn-sm" onclick="openHotelEditor('${h.id}')">تعديل</button>
+            <button class="btn-danger" onclick="deleteHotel('${h.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openHotelEditor(id) {
+      document.getElementById('adminListView').style.display = 'none';
+      document.getElementById('adminEditorView').style.display = 'block';
+      const pkgWrap = document.getElementById('packagesEditor');
+      pkgWrap.innerHTML = '';
+
+      if (id) {
+        const h = allHotels.find(x => String(x.id) === String(id));
+        document.getElementById('editId').value = h.id;
+        document.getElementById('editCity').value = h.city;
+        document.getElementById('editStars').value = h.stars || '★★★★';
+        document.getElementById('editName').value = h.name || '';
+        document.getElementById('editEn').value = h.en || '';
+        document.getElementById('editImage').value = h.image || '';
+        document.getElementById('editWaMsg').value = extractWaMsg(h);
+        const pkgs = visiblePackages(h);
+        (pkgs.length ? pkgs : [{ label: '', price: '' }]).forEach(p => addPackageRow(p.label, p.price));
+      } else {
+        document.getElementById('editId').value = '';
+        document.getElementById('editCity').value = 'makkah';
+        document.getElementById('editStars').value = '★★★★★';
+        document.getElementById('editName').value = '';
+        document.getElementById('editEn').value = '';
+        document.getElementById('editImage').value = '';
+        document.getElementById('editWaMsg').value = '';
+        addPackageRow('8/2 - 27/2 (بالليلة)', '');
+      }
+    }
+
+    function addPackageRow(label = '', price = '') {
+      const div = document.createElement('div');
+      div.className = 'admin-pkg-row';
+      div.innerHTML = `
+        <input type="text" placeholder="الفترة / الليالي" value="${label}" class="pkg-label">
+        <input type="text" placeholder="السعر (مثال: 1,500 SAR)" value="${price}" class="pkg-price">
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">×</button>
+      `;
+      document.getElementById('packagesEditor').appendChild(div);
+    }
+
+    async function saveHotelToSheet() {
+      const btn = document.getElementById('saveHotelBtn');
+      const packages = [];
+      document.querySelectorAll('#packagesEditor .admin-pkg-row').forEach(row => {
+        const label = row.querySelector('.pkg-label').value.trim();
+        const price = row.querySelector('.pkg-price').value.trim();
+        if (label || price) packages.push({ label, price });
+      });
+
+      const waMsg = document.getElementById('editWaMsg').value.trim();
+      if (waMsg) packages.push({ label: '__WA_MSG__', price: waMsg });
+
+      const hotel = {
+        id: document.getElementById('editId').value || 'h_' + Date.now(),
+        city: document.getElementById('editCity').value,
+        stars: document.getElementById('editStars').value.trim(),
+        name: document.getElementById('editName').value.trim(),
+        en: document.getElementById('editEn').value.trim(),
+        image: document.getElementById('editImage').value.trim(),
+        packages
+      };
+
+      if (!hotel.name) return showToast('اكتب اسم الفندق أولاً');
+
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ password: adminPassword, action: 'update', hotel })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          const idx = allHotels.findIndex(x => String(x.id) === String(hotel.id));
+          if (idx > -1) allHotels[idx] = hotel;
+          else allHotels.push(hotel);
+          updateCounts();
+          filterHotels();
+          showToast('تم الحفظ في Google Sheet بنجاح');
+          showAdminList();
+        } else {
+          showToast(data.message || 'حدث خطأ أثناء الحفظ');
+        }
+      } catch (e) {
+        showToast('تعذر الاتصال بقاعدة البيانات');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'حفظ التعديلات في قاعدة البيانات';
+      }
+    }
+
+    async function deleteHotel(id) {
+      if (!confirm('هل تريد حذف هذا الفندق نهائياً من قاعدة البيانات؟')) return;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ password: adminPassword, action: 'delete', id })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          allHotels = allHotels.filter(x => String(x.id) !== String(id));
+          updateCounts();
+          filterHotels();
+          renderAdminList();
+          showToast('تم الحذف بنجاح');
+        } else {
+          showToast(data.message || 'حدث خطأ أثناء الحذف');
+        }
+      } catch (e) {
+        showToast('تعذر الاتصال بقاعدة البيانات');
+      }
+    }
+
+    async function seedSheet() {
+      if (!confirm('سيتم رفع جميع الفنادق الافتراضية إلى Google Sheet (يُستبدل المحتوى الحالي). هل أنت متأكد؟')) return;
+      showToast('جاري رفع الفنادق للشيت...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ password: adminPassword, action: 'seed', hotels: INITIAL_HOTELS })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          allHotels = [...INITIAL_HOTELS];
+          updateCounts();
+          renderAdminList();
+          showToast('تم رفع جميع الفنادق إلى الشيت بنجاح!');
+        } else {
+          showToast(data.message || 'فشل الرفع');
+        }
+      } catch (e) {
+        showToast('تعذر الاتصال بقاعدة البيانات');
+      }
+    }
+
+    updateCounts();
+    loadFromSheet();
   </script>
 </body>
 </html>
