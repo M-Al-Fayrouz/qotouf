@@ -36,94 +36,45 @@
       z-index: 100;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
     }
-
     .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
-
     .brand-logo-wrap {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; width: 54px; height: 54px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
     .hold-ring {
-      position: absolute;
-      inset: 0;
-      width: 54px;
-      height: 54px;
-      transform: rotate(-90deg);
-      pointer-events: none;
+      position: absolute; inset: 0; width: 54px; height: 54px;
+      transform: rotate(-90deg); pointer-events: none; z-index: 2;
     }
-
-    .hold-ring circle {
-      fill: none;
-      stroke-width: 2.8;
-    }
-
-    .hold-ring .ring-bg {
-      stroke: rgba(201, 169, 110, 0.25);
-    }
-
+    .hold-ring circle { fill: none; stroke-width: 2.8; }
+    .hold-ring .ring-bg { stroke: rgba(201, 169, 110, 0.25); }
     .hold-ring .ring-progress {
-      stroke: var(--gold-light);
-      stroke-dasharray: 158;
-      stroke-dashoffset: 158;
-      stroke-linecap: round;
+      stroke: var(--gold-light); stroke-dasharray: 158; stroke-dashoffset: 158; stroke-linecap: round;
     }
-
-    .brand.holding .ring-progress {
-      transition: stroke-dashoffset 5s linear;
-      stroke-dashoffset: 0;
-    }
+    .brand.holding .ring-progress { transition: stroke-dashoffset 5s linear; stroke-dashoffset: 0; }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8f6f0;
-      padding: 4px;
-      transition: transform 0.2s ease;
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: #f8f6f0; transition: transform 0.2s ease;
     }
-
-    .brand.holding .brand-logo {
-      transform: scale(0.94);
+    .brand.holding .brand-logo { transform: scale(0.94); }
+    .brand-logo img, .brand-logo svg {
+      width: 100%; height: 100%; object-fit: contain;
+      transform-origin: center center;
     }
-
     .brand-text h1 { font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: 0.4px; }
     .brand-text span { font-size: 12px; color: var(--gold-light); display: block; }
 
     .contact-btn {
-      background: var(--gold);
-      color: var(--primary-dark);
-      text-decoration: none;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: 0.2s;
+      background: var(--gold); color: var(--primary-dark); text-decoration: none;
+      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: 0.2s;
     }
     .contact-btn:hover { background: var(--gold-light); }
 
@@ -131,53 +82,29 @@
     .hero { max-width: 1200px; margin: 0 auto; padding: 48px 20px 60px; }
     .hero-title { text-align: center; margin-bottom: 36px; }
     .hero-title .badge {
-      display: inline-block;
-      background: rgba(201, 169, 110, 0.18);
-      color: var(--primary);
-      border: 1px solid var(--gold);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      display: inline-block; background: rgba(201, 169, 110, 0.18); color: var(--primary);
+      border: 1px solid var(--gold); padding: 4px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; margin-bottom: 12px;
     }
     .hero-title h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
     .hero-title p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0 auto; }
 
     .city-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
     .city-card {
-      position: relative;
-      height: 360px;
-      border-radius: 22px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      border: 3px solid transparent;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      position: relative; height: 360px; border-radius: 22px; overflow: hidden; cursor: pointer;
+      box-shadow: var(--shadow); border: 3px solid transparent; transition: transform 0.3s ease, border-color 0.3s ease;
     }
     .city-card:hover { transform: translateY(-6px); border-color: var(--gold); }
     .city-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .city-card:hover img { transform: scale(1.06); }
     .city-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(12, 38, 31, 0.92) 0%, rgba(12, 38, 31, 0.25) 60%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 28px;
-      color: #fff;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; color: #fff;
     }
     .count-tag {
-      display: inline-block;
-      width: fit-content;
-      background: var(--gold);
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; width: fit-content; background: var(--gold); color: var(--primary-dark);
+      font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px;
     }
     .city-overlay h3 { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
     .city-overlay p { font-size: 15px; color: #e4ebe8; }
@@ -185,196 +112,140 @@
     /* Hotels Section */
     .hotels-section { display: none; max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
     .section-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
     }
     .back-btn {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--border);
-      padding: 8px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
+      background: #fff; color: var(--primary); border: 1.5px solid var(--border);
+      padding: 8px 18px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer;
     }
     .back-btn:hover { border-color: var(--primary); background: #eef3f1; }
     .city-heading h2 { font-size: 28px; font-weight: 800; color: var(--primary-dark); }
     .city-heading p { color: var(--muted); font-size: 14px; }
     .search-bar {
-      width: 100%;
-      max-width: 340px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 15px;
-      outline: none;
-      background: #fff;
+      width: 100%; max-width: 340px; padding: 10px 16px; border-radius: 12px;
+      border: 1.5px solid var(--border); font-size: 15px; outline: none; background: #fff;
     }
     .search-bar:focus { border-color: var(--gold); }
 
     .hotels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .hotel-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-      transition: 0.25s ease;
+      background: var(--card); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex; flex-direction: column; transition: 0.25s ease;
     }
     .hotel-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .hotel-img-wrap { position: relative; height: 210px; overflow: hidden; background: #dfe5e2; }
-    .hotel-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hotel-img-wrap {
+      position: relative; height: 215px; overflow: hidden; background: #dfe5e2; cursor: pointer;
+    }
+    .hotel-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .hotel-img-wrap:hover img { transform: scale(1.05); }
     .hotel-stars {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(12, 38, 31, 0.86);
-      color: var(--gold-light);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      position: absolute; top: 12px; right: 12px; background: rgba(12, 38, 31, 0.86);
+      color: var(--gold-light); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .gallery-badge {
+      position: absolute; bottom: 10px; left: 10px; background: rgba(12, 38, 31, 0.85);
+      color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; gap: 4px;
     }
     .hotel-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .hotel-name { font-size: 19px; font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
     .hotel-en { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .nights-box {
-      background: #f3f6f4;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: #f3f6f4; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .night-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      border-bottom: 1px dashed #d6dfdb;
-      padding-bottom: 5px;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; border-bottom: 1px dashed #d6dfdb; padding-bottom: 5px; gap: 8px;
     }
     .night-row:last-child { border-bottom: none; padding-bottom: 0; }
     .night-label { font-weight: 700; color: var(--primary); }
     .night-price { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 
+    .card-actions { margin-top: auto; display: flex; gap: 8px; }
     .book-btn {
-      margin-top: auto;
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.2s;
+      flex: 1; border: none; background: var(--primary); color: #fff; padding: 11px 12px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;
     }
     .book-btn:hover { background: #1d5747; }
+    .gallery-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark);
+      padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .gallery-btn:hover { border-color: var(--gold); background: #faf8f2; }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 38, 31, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
-      backdrop-filter: blur(3px);
+      position: fixed; inset: 0; background: rgba(12, 38, 31, 0.72); display: none;
+      align-items: center; justify-content: center; z-index: 999; padding: 16px; backdrop-filter: blur(3px);
     }
     .modal-backdrop.open { display: flex; }
-
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-      position: relative;
+      background: #fff; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+      border-radius: 20px; padding: 24px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28); position: relative;
     }
-    .modal.wide { max-width: 900px; }
-
+    .modal.wide { max-width: 920px; }
     .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .modal-header h3 { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
     .close-btn {
-      background: #f0f3f1;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--text);
+      background: #f0f3f1; border: none; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 18px; cursor: pointer; color: var(--text);
     }
 
+    /* Gallery Lightbox */
+    .lightbox-stage {
+      position: relative; background: #0c261f; border-radius: 16px; overflow: hidden;
+      height: 380px; display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-stage img { width: 100%; height: 100%; object-fit: contain; }
+    .lightbox-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.88); color: var(--primary-dark); border: none;
+      width: 40px; height: 40px; border-radius: 50%; font-size: 20px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-prev { right: 12px; }
+    .lightbox-next { left: 12px; }
+    .lightbox-caption {
+      text-align: center; font-weight: 700; color: var(--primary-dark); margin: 12px 0 8px; font-size: 15px;
+    }
+    .lightbox-thumbs {
+      display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px; justify-content: center;
+    }
+    .lightbox-thumbs img {
+      width: 68px; height: 50px; object-fit: cover; border-radius: 8px; cursor: pointer;
+      border: 2.5px solid transparent; opacity: 0.7; transition: 0.2s; flex-shrink: 0;
+    }
+    .lightbox-thumbs img.active { border-color: var(--gold); opacity: 1; }
+
+    /* Forms */
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font-size: 14px;
-      outline: none;
-      background: #fff;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 14px; outline: none; background: #fff;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
-
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
 
     .counter-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px;
     }
     .counter-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: #eef3f1;
-      color: var(--primary);
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 8px; border: none;
+      background: #eef3f1; color: var(--primary); font-size: 18px; font-weight: 800; cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      width: 100%;
+      background: var(--primary); color: #fff; border: none; padding: 11px 18px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; width: 100%;
     }
     .btn-primary:hover { background: #1d5747; }
     .btn-gold { background: var(--gold); color: var(--primary-dark); }
@@ -382,61 +253,67 @@
     .btn-danger { background: var(--danger); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .btn-sm { padding: 6px 12px; font-size: 13px; width: auto; }
 
-    /* Admin List */
+    /* Admin Tabs & Lists */
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .admin-toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; justify-content: space-between;
     }
     .admin-list { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
     .admin-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fafbfa;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fafbfa; flex-wrap: wrap;
     }
     .admin-item-info { display: flex; align-items: center; gap: 10px; }
     .admin-item-info img { width: 52px; height: 42px; object-fit: cover; border-radius: 8px; }
     .admin-pkg-row { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
 
+    .gallery-editor-item {
+      display: grid; grid-template-columns: 62px 1fr 1fr auto; gap: 8px;
+      align-items: center; padding: 8px; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 8px; background: #fafbfa;
+    }
+    .gallery-editor-item img { width: 60px; height: 46px; object-fit: cover; border-radius: 6px; background: #e3e8e5; }
+    @media (max-width: 600px) {
+      .gallery-editor-item { grid-template-columns: 52px 1fr auto; }
+      .gallery-editor-item .gal-cap { grid-column: 1 / -1; }
+    }
+
+    .logo-preview-box {
+      display: flex; align-items: center; gap: 16px; padding: 14px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: 14px; margin-bottom: 14px; color: #fff;
+    }
+    .upload-label {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      background: #eef3f1; color: var(--primary); border: 1.5px dashed var(--primary);
+      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 6px;
+    }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--gold); }
+    .slider-val { min-width: 48px; text-align: center; font-weight: 700; font-size: 13px; color: var(--primary); }
+
     .status-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      z-index: 2000;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-      display: none;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--primary-dark); color: #fff; padding: 10px 22px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; z-index: 2000; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none;
     }
 
     footer {
-      background: var(--primary-dark);
-      color: #dce5e1;
-      text-align: center;
-      padding: 26px 20px;
-      margin-top: 40px;
-      font-size: 14px;
+      background: var(--primary-dark); color: #dce5e1; text-align: center;
+      padding: 26px 20px; margin-top: 40px; font-size: 14px;
     }
     footer a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
 
-  <!-- Header (اضغط ضغطة مطولة 5 ثوانٍ على شعار قطوف لفتح لوحة الأدمن المخفية) -->
+  <!-- Header -->
   <header>
     <div class="nav-container">
       <div class="brand" id="qotoufBrand" title="QOTOUF | قطوف">
@@ -445,17 +322,7 @@
             <circle class="ring-bg" cx="27" cy="27" r="25"></circle>
             <circle class="ring-progress" cx="27" cy="27" r="25"></circle>
           </svg>
-          <div class="brand-logo">
-            <!-- شعار QOTOUF | قطوف (Q متداخل مع ق) -->
-            <svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="شعار قطوف">
-              <circle cx="28" cy="30" r="16" fill="none" stroke="#143d32" stroke-width="5.5"/>
-              <path d="M36 40 L45 48" stroke="#143d32" stroke-width="5" stroke-linecap="round"/>
-              <path d="M35 16 C47 16 52 24 52 34 C52 44 43 49 30 49 C22 49 18 45 18 40" fill="none" stroke="#c9a96e" stroke-width="4.5" stroke-linecap="round"/>
-              <circle cx="38" cy="11" r="2.6" fill="#c9a96e"/>
-              <circle cx="45" cy="11" r="2.6" fill="#c9a96e"/>
-              <path d="M12 55 Q32 49 52 55" fill="none" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <div class="brand-logo" id="headerLogoContainer"></div>
         </div>
         <div class="brand-text">
           <h1>QOTOUF | قطوف</h1>
@@ -471,12 +338,12 @@
     <div class="hero-title">
       <span class="badge">QOTOUF | قطوف للفنادق</span>
       <h2>اختر وجهتك الآن</h2>
-      <p>استعرض الفنادق المتوفرة في مكة المكرمة والمدينة المنورة مع الصور، عدد الليالي، والأسعار بالريال السعودي.</p>
+      <p>استعرض الفنادق المتوفرة في مكة المكرمة والمدينة المنورة مع معرض الصور، عدد الليالي، والأسعار بالريال السعودي.</p>
     </div>
 
     <div class="city-grid">
       <div class="city-card" onclick="openCity('makkah')">
-        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80" alt="مكة المكرمة">
+        <img id="homeMakkahImg" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80" alt="مكة المكرمة">
         <div class="city-overlay">
           <span class="count-tag" id="makkahCount">فنادق مكة</span>
           <h3>مكة المكرمة</h3>
@@ -485,7 +352,7 @@
       </div>
 
       <div class="city-card" onclick="openCity('madinah')">
-        <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80" alt="المدينة المنورة">
+        <img id="homeMadinahImg" src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80" alt="المدينة المنورة">
         <div class="city-overlay">
           <span class="count-tag" id="madinahCount">فنادق المدينة</span>
           <h3>المدينة المنورة</h3>
@@ -502,13 +369,30 @@
         <button class="back-btn" onclick="goHome()">→ الرئيسية</button>
         <div class="city-heading">
           <h2 id="cityTitle">فنادق مكة المكرمة</h2>
-          <p>جميع الأسعار بالريال السعودي (SAR) وقد تخضع للتأكيد حسب التوافر.</p>
+          <p>اضغط على صورة أي فندق لاستعراض معرض الصور الكامل.</p>
         </div>
       </div>
       <input type="text" id="searchInput" class="search-bar" placeholder="ابحث باسم الفندق..." oninput="filterHotels()">
     </div>
     <div id="hotelsGrid" class="hotels-grid"></div>
   </section>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal">
+    <div class="modal wide" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="galleryTitle">معرض صور الفندق</h3>
+        <button class="close-btn" onclick="closeModal('galleryModal')">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxMainImg" src="" alt="">
+        <button class="lightbox-nav lightbox-prev" onclick="moveLightbox(-1)">›</button>
+        <button class="lightbox-nav lightbox-next" onclick="moveLightbox(1)">‹</button>
+      </div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
 
   <!-- Booking Modal -->
   <div class="modal-backdrop" id="bookingModal">
@@ -570,6 +454,12 @@
         <button class="close-btn" onclick="closeModal('adminModal')">×</button>
       </div>
 
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="tabHotels" onclick="switchAdminTab('hotels')">إدارة الفنادق والصور</button>
+        <button class="tab-btn" id="tabSettings" onclick="switchAdminTab('settings')">اللوجو وصور مكة والمدينة</button>
+      </div>
+
+      <!-- Tab 1: Hotels -->
       <div id="adminListView">
         <div class="admin-toolbar">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -585,6 +475,7 @@
         <div class="admin-list" id="adminList"></div>
       </div>
 
+      <!-- Hotel Editor -->
       <div id="adminEditorView" style="display:none;">
         <button class="back-btn" style="margin-bottom:14px;" onclick="showAdminList()">→ العودة للقائمة</button>
         <input type="hidden" id="editId">
@@ -611,20 +502,109 @@
             <input type="text" id="editEn">
           </div>
         </div>
+
         <div class="form-group">
-          <label>رابط صورة الفندق</label>
-          <input type="url" id="editImage" placeholder="https://...">
+          <label>الصورة الرئيسية للفندق (الواجهة)</label>
+          <input type="text" id="editImage" placeholder="رابط الصورة https://... أو اختر من الجهاز">
+          <label class="upload-label">
+            📷 اختيار صورة من الجهاز
+            <input type="file" accept="image/*" style="display:none;" onchange="handleMainHotelImgUpload(this)">
+          </label>
         </div>
+
         <div class="form-group">
-          <label>رسالة واتساب المخصصة لهذا الفندق (اختياري - اتركها فارغة للرسالة التلقائية)</label>
-          <textarea id="editWaMsg" rows="2" placeholder="مثلاً: السلام عليكم، أرغب في حجز فندق..."></textarea>
+          <label>معرض صور إضافية (الغرف، البوفيه، اللوبي، إلخ)</label>
+          <div id="galleryEditorList"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="back-btn" style="font-size:13px; padding:6px 12px;" onclick="addGalleryRow('', '')">+ إضافة صورة برابط</button>
+            <label class="upload-label" style="margin-top:0;">
+              📷 إضافة صور من الجهاز
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="handleGalleryUpload(this)">
+            </label>
+          </div>
         </div>
+
+        <div class="form-group">
+          <label>رسالة واتساب المخصصة لهذا الفندق (اختياري)</label>
+          <textarea id="editWaMsg" rows="2" placeholder="اتركها فارغة للرسالة التلقائية..."></textarea>
+        </div>
+
         <div class="form-group">
           <label>الباقات والأسعار والليالي</label>
           <div id="packagesEditor"></div>
           <button type="button" class="back-btn" style="font-size:13px; padding:6px 12px;" onclick="addPackageRow()">+ إضافة فترة / سعر</button>
         </div>
         <button class="btn-primary" id="saveHotelBtn" onclick="saveHotelToSheet()">حفظ التعديلات في قاعدة البيانات</button>
+      </div>
+
+      <!-- Tab 2: Site Settings (Logo + Makkah & Madinah Big Cards) -->
+      <div id="adminSettingsView" style="display:none;">
+        <div class="logo-preview-box">
+          <div class="brand-logo" id="previewLogoContainer" style="width:58px; height:58px; flex-shrink:0;"></div>
+          <div>
+            <strong>معاينة حية للوجو</strong>
+            <div style="font-size:12px; color:var(--gold-light);">حرّك المؤشرات بالأسفل لضبط اللوجو يمين/شمال وفوق/تحت وتكبيره</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>صورة اللوجو (اتركه فارغاً لاستخدام شعار SVG الافتراضي)</label>
+          <input type="text" id="setLogoUrl" placeholder="رابط صورة اللوجو https://..." oninput="updateLogoPreview()">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label class="upload-label">
+              📷 اختيار لوجو من الجهاز
+              <input type="file" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)">
+            </label>
+            <button type="button" class="back-btn" style="font-size:12px; padding:6px 12px; margin-top:6px;" onclick="resetLogo()">إعادة الافتراضي</button>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>تحريك يمين / شمال</label>
+            <div class="slider-row">
+              <input type="range" id="setLogoX" min="-20" max="20" value="0" oninput="updateLogoPreview()">
+              <span class="slider-val" id="valLogoX">0px</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>تحريك فوق / تحت</label>
+            <div class="slider-row">
+              <input type="range" id="setLogoY" min="-20" max="20" value="0" oninput="updateLogoPreview()">
+              <span class="slider-val" id="valLogoY">0px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>حجم اللوجو (تكبير / تصغير)</label>
+          <div class="slider-row">
+            <input type="range" id="setLogoScale" min="60" max="200" value="100" oninput="updateLogoPreview()">
+            <span class="slider-val" id="valLogoScale">100%</span>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+
+        <div class="form-group">
+          <label>صورة خانة «مكة المكرمة» الكبيرة بالرئيسية</label>
+          <input type="text" id="setMakkahImg" placeholder="رابط الصورة https://...">
+          <label class="upload-label">
+            📷 اختيار صورة من الجهاز
+            <input type="file" accept="image/*" style="display:none;" onchange="handleCityImgUpload(this, 'setMakkahImg')">
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>صورة خانة «المدينة المنورة» الكبيرة بالرئيسية</label>
+          <input type="text" id="setMadinahImg" placeholder="رابط الصورة https://...">
+          <label class="upload-label">
+            📷 اختيار صورة من الجهاز
+            <input type="file" accept="image/*" style="display:none;" onchange="handleCityImgUpload(this, 'setMadinahImg')">
+          </label>
+        </div>
+
+        <button class="btn-primary" id="saveSettingsBtn" onclick="saveSiteSettings()">حفظ إعدادات اللوجو والصور في Google Sheet</button>
       </div>
     </div>
   </div>
@@ -642,8 +622,19 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxsucJvPiF3o-S7G10ngx3V4BBKlosg7EQk3kpK6HKOHR6rcEbUzcnsfDA_Vk8A1Jy01Q/exec";
     const WA_NUMBER = "966565893917";
-    const DEFAULT_MAKKAH_IMG = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80";
-    const DEFAULT_MADINAH_IMG = "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80";
+    const SETTINGS_ID = "__SITE_SETTINGS__";
+    const DEFAULT_MAKKAH_IMG = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80";
+    const DEFAULT_MADINAH_IMG = "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80";
+
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="شعار قطوف">
+        <circle cx="28" cy="30" r="16" fill="none" stroke="#143d32" stroke-width="5.5"/>
+        <path d="M36 40 L45 48" stroke="#143d32" stroke-width="5" stroke-linecap="round"/>
+        <path d="M35 16 C47 16 52 24 52 34 C52 44 43 49 30 49 C22 49 18 45 18 40" fill="none" stroke="#c9a96e" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="38" cy="11" r="2.6" fill="#c9a96e"/>
+        <circle cx="45" cy="11" r="2.6" fill="#c9a96e"/>
+        <path d="M12 55 Q32 49 52 55" fill="none" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
 
     const INITIAL_HOTELS = [
       { id: "mk1", city: "makkah", name: "المروة ريحان", en: "Al Marwa Rayhaan Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,900 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,050 - 2,450 SAR" }, { label: "10 ليالي", price: "48,000 SAR" }] },
@@ -656,37 +647,6 @@
       { id: "mk8", city: "makkah", name: "سويس أوتيل المقام", en: "Swissôtel Al Maqam", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "2,100 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "2,150 - 2,500 SAR" }, { label: "10 ليالي", price: "45,000 SAR" }] },
       { id: "mk9", city: "makkah", name: "العنوان جبل عمر", en: "Address Jabal Omar", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "1,700 - 1,800 SAR" }, { label: "10 ليالي - إفطار", price: "31,000 SAR" }, { label: "10 ليالي - كامل", price: "35,000 SAR" }] },
       { id: "mk10", city: "makkah", name: "أنجم مكة", en: "Anjum Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "1,475 - 1,650 SAR" }, { label: "10 ليالي", price: "28,000 SAR" }] },
-      { id: "mk11", city: "makkah", name: "برج الصفوة 3", en: "Safwa Tower 3", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 11/2 (بالليلة)", price: "1,750 SAR" }, { label: "11/2 - 27/2 (بالليلة)", price: "1,850 - 2,400 SAR" }, { label: "10 ليالي", price: "37,000 SAR" }] },
-      { id: "mk12", city: "makkah", name: "برستيج أجياد", en: "Prestige Ajyad", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,350 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,250 SAR" }, { label: "10 ليالي", price: "26,000 SAR" }] },
-      { id: "mk13", city: "makkah", name: "أزكا الصفا", en: "Azka Al Safa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "1,250 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "1,150 SAR" }, { label: "10 ليالي", price: "20,000 SAR" }] },
-      { id: "mk14", city: "makkah", name: "الماسة جراند", en: "Al Masa Grand", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "850 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "750 SAR" }, { label: "10 ليالي", price: "19,000 SAR" }] },
-      { id: "mk15", city: "makkah", name: "ميسان المشاعر", en: "Maysan Al Mashaer", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "950 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "975 SAR" }, { label: "10 ليالي", price: "21,500 SAR" }] },
-      { id: "mk16", city: "makkah", name: "ميسان المقام", en: "Maysan Al Maqam", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "770 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "800 SAR" }, { label: "10 ليالي", price: "17,100 SAR" }] },
-      { id: "mk17", city: "makkah", name: "فور بوينتس النسيم", en: "Four Points Al Naseem", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "330 - 400 SAR" }, { label: "10 ليالي", price: "7,500 SAR" }] },
-      { id: "mk18", city: "makkah", name: "فوكو مكة", en: "voco Makkah", stars: "★★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "375 - 475 SAR" }, { label: "27/2 - 3/3 (4 ليالي)", price: "4,200 SAR" }, { label: "3/3 - 7/3 (4 ليالي)", price: "6,150 SAR" }, { label: "7/3 - 9/3 (ليلتان)", price: "2,000 SAR" }, { label: "10 ليالي", price: "10,800 SAR" }] },
-      { id: "mk19", city: "makkah", name: "نوفوتيل ذاخر", en: "Novotel Thakher", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 330 SAR" }, { label: "10 ليالي", price: "6,000 SAR" }] },
-      { id: "mk20", city: "makkah", name: "ندى أجياد", en: "Nada Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "10 ليالي", price: "15,000 SAR" }] },
-      { id: "mk21", city: "makkah", name: "واحة أجياد", en: "Waha Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "600 SAR" }, { label: "10 ليالي", price: "14,500 SAR" }] },
-      { id: "mk22", city: "makkah", name: "العليان الذهبي", en: "Olayan Golden", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
-      { id: "mk23", city: "makkah", name: "فجر البديع 4", en: "Fajar Badea 4", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "400 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "420 SAR" }, { label: "10 ليالي", price: "9,000 SAR" }] },
-      { id: "mk24", city: "makkah", name: "وينر إن أجياد", en: "Winner Inn Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "530 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "575 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
-      { id: "mk25", city: "makkah", name: "أبراج نوازي", en: "Nawazi Towers", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "350 - 425 SAR" }, { label: "29 ليلة", price: "15,450 SAR" }, { label: "10 ليالي", price: "10,500 SAR" }] },
-      { id: "mk26", city: "makkah", name: "فيوليت العزيزية", en: "Violet Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "280 - 350 SAR" }, { label: "10 ليالي", price: "6,500 SAR" }] },
-      { id: "mk27", city: "makkah", name: "سنود أجياد", en: "Snood Ajyad", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "700 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "650 SAR" }, { label: "10 ليالي", price: "16,500 SAR" }] },
-      { id: "mk28", city: "makkah", name: "بدر الماسة", en: "Badr Al Masa", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "13,500 SAR" }] },
-      { id: "mk29", city: "makkah", name: "سنود الريان", en: "Snood Al Rayan", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "13,500 SAR" }] },
-      { id: "mk30", city: "makkah", name: "منازل أجياد", en: "Manazel Ajyad", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "600 - 900 SAR" }, { label: "29 ليلة", price: "23,950 SAR" }, { label: "10 ليالي", price: "14,500 - 18,500 SAR" }] },
-      { id: "mk31", city: "makkah", name: "سيف المجد", en: "Saif Al Majd", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "470 SAR" }, { label: "10 ليالي", price: "عند الطلب" }] },
-      { id: "mk32", city: "makkah", name: "الماسة الفائزين", en: "Al Masa Al Faizeen", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "800 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "700 SAR" }, { label: "10 ليالي", price: "18,000 SAR" }] },
-      { id: "mk33", city: "makkah", name: "زوار البيت", en: "Zowar Al Bait", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "650 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "550 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
-      { id: "mk34", city: "makkah", name: "سدرة العالمي", en: "Sedra Al Alami", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "550 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "450 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
-      { id: "mk35", city: "makkah", name: "ضيافة الرجاء", en: "Diyafat Al Rajaa", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 17/2 (بالليلة)", price: "600 SAR" }, { label: "17/2 - 27/2 (بالليلة)", price: "500 SAR" }, { label: "10 ليالي", price: "14,000 SAR" }] },
-      { id: "mk36", city: "makkah", name: "العليان جراند", en: "Olayan Grand", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "3/2 - 15/3 (40 ليلة)", price: "12,500 SAR" }] },
-      { id: "mk37", city: "makkah", name: "منارة غزة", en: "Manarat Ghazza", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "425 - 500 SAR" }, { label: "10 ليالي", price: "13,000 SAR" }] },
-      { id: "mk38", city: "makkah", name: "الإباء", en: "Al Ebaa", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "750 - 1,015 SAR" }, { label: "10 ليالي", price: "16,000 - 19,000 SAR" }] },
-      { id: "mk39", city: "makkah", name: "دبل تري العزيزية", en: "DoubleTree Al Aziziyah", stars: "★★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 26/2 (بالليلة)", price: "325 - 380 SAR" }, { label: "10 ليالي", price: "6,750 SAR" }] },
-      { id: "mk40", city: "makkah", name: "ميدان العزيزية", en: "Midan Al Aziziyah", stars: "★★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "10 ليالي", price: "7,000 SAR" }] },
-      { id: "mk41", city: "makkah", name: "هوليداي إن العزيزية", en: "Holiday Inn Al Aziziyah", stars: "★★", image: DEFAULT_MAKKAH_IMG, packages: [{ label: "8/2 - 27/2 (بالليلة)", price: "300 - 350 SAR" }, { label: "10 ليالي", price: "6,750 SAR" }] },
       { id: "md1", city: "madinah", name: "أنوار المدينة موفنبيك", en: "Anwar Al Madinah Mövenpick", stars: "★★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "850 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "1,250 - 1,350 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "1,300 - 1,400 SAR" }] },
       { id: "md2", city: "madinah", name: "جراند بلازا المدينة", en: "Grand Plaza Al Madinah", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "2/2 - 17/2 (بالليلة)", price: "725 SAR" }, { label: "17/2 - 23/2 (بالليلة)", price: "680 SAR" }, { label: "23/2 - 27/2 (4 ليالي)", price: "3,300 SAR" }] },
       { id: "md3", city: "madinah", name: "سجى باي وارويك", en: "Saja by Warwick", stars: "★★★★", image: DEFAULT_MADINAH_IMG, packages: [{ label: "8/2 - 23/2 (بالليلة)", price: "600 SAR" }, { label: "23/2 - 27/2 (بالليلة)", price: "900 SAR" }, { label: "27/2 - 9/3 (بالليلة)", price: "950 SAR" }] },
@@ -695,16 +655,59 @@
     ];
 
     let allHotels = [...INITIAL_HOTELS];
+    let siteSettings = {
+      logoUrl: "",
+      logoX: 0,
+      logoY: 0,
+      logoScale: 100,
+      makkahImg: DEFAULT_MAKKAH_IMG,
+      madinahImg: DEFAULT_MADINAH_IMG
+    };
     let currentCity = 'makkah';
     let selectedHotel = null;
     let adminPassword = '';
     let guests = 2;
+    let lightboxImages = [];
+    let lightboxIdx = 0;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    // ضغط الصورة عند الرفع من الجهاز حتى تناسب Google Sheets
+    function compressImageFile(file, maxWidth = 720, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applySiteSettings() {
+      const styleStr = `transform: translate(${siteSettings.logoX}px, ${siteSettings.logoY}px) scale(${siteSettings.logoScale / 100});`;
+      const logoHtml = siteSettings.logoUrl
+        ? `<img src="${siteSettings.logoUrl}" alt="QOTOUF" style="${styleStr}">`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:4px;${styleStr}">${DEFAULT_LOGO_SVG}</div>`;
+      document.getElementById('headerLogoContainer').innerHTML = logoHtml;
+      document.getElementById('homeMakkahImg').src = siteSettings.makkahImg || DEFAULT_MAKKAH_IMG;
+      document.getElementById('homeMadinahImg').src = siteSettings.madinahImg || DEFAULT_MADINAH_IMG;
     }
 
     function updateCounts() {
@@ -715,13 +718,18 @@
     }
 
     function extractWaMsg(hotel) {
-      if (hotel.waMessage) return hotel.waMessage;
       const meta = (hotel.packages || []).find(p => p.label === '__WA_MSG__');
       return meta ? meta.price : '';
     }
 
+    function extractGallery(hotel) {
+      const meta = (hotel.packages || []).find(p => p.label === '__GALLERY__');
+      if (!meta || !meta.price) return [];
+      try { return JSON.parse(meta.price); } catch (e) { return []; }
+    }
+
     function visiblePackages(hotel) {
-      return (hotel.packages || []).filter(p => p.label !== '__WA_MSG__');
+      return (hotel.packages || []).filter(p => p.label !== '__WA_MSG__' && p.label !== '__GALLERY__');
     }
 
     async function loadFromSheet() {
@@ -729,10 +737,18 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         if (data.status === 'ok' && Array.isArray(data.hotels) && data.hotels.length > 0) {
-          allHotels = data.hotels;
-          updateCounts();
-          if (document.getElementById('hotelsView').style.display === 'block') {
-            filterHotels();
+          const settingsRow = data.hotels.find(h => String(h.id) === SETTINGS_ID);
+          if (settingsRow && settingsRow.packages && settingsRow.packages[0]) {
+            try {
+              siteSettings = { ...siteSettings, ...JSON.parse(settingsRow.packages[0].price || '{}') };
+            } catch (e) {}
+            applySiteSettings();
+          }
+          const realHotels = data.hotels.filter(h => String(h.id) !== SETTINGS_ID);
+          if (realHotels.length > 0) {
+            allHotels = realHotels;
+            updateCounts();
+            if (document.getElementById('hotelsView').style.display === 'block') filterHotels();
           }
         }
       } catch (e) {
@@ -772,6 +788,8 @@
         return;
       }
       grid.innerHTML = list.map(hotel => {
+        const mainImg = hotel.image || (hotel.city === 'makkah' ? siteSettings.makkahImg : siteSettings.madinahImg);
+        const totalPhotos = 1 + extractGallery(hotel).length;
         const pkgs = visiblePackages(hotel).map(p => `
           <div class="night-row">
             <span class="night-label">${p.label}</span>
@@ -781,21 +799,52 @@
 
         return `
           <article class="hotel-card">
-            <div class="hotel-img-wrap">
-              <img src="${hotel.image || (hotel.city === 'makkah' ? DEFAULT_MAKKAH_IMG : DEFAULT_MADINAH_IMG)}" alt="${hotel.name}" loading="lazy">
+            <div class="hotel-img-wrap" onclick="openGallery('${hotel.id}')">
+              <img src="${mainImg}" alt="${hotel.name}" loading="lazy">
               <span class="hotel-stars">${hotel.stars || '★★★★'}</span>
+              <span class="gallery-badge">📷 ${totalPhotos} ${totalPhotos > 1 ? 'صور' : 'صورة'}</span>
             </div>
             <div class="hotel-body">
               <h3 class="hotel-name">${hotel.name}</h3>
               <div class="hotel-en">${hotel.en}</div>
               <div class="nights-box">${pkgs}</div>
-              <button class="book-btn" onclick="openBooking('${hotel.id}')">احجز الآن عبر واتساب</button>
+              <div class="card-actions">
+                <button class="book-btn" onclick="openBooking('${hotel.id}')">احجز عبر واتساب</button>
+                <button class="gallery-btn" onclick="openGallery('${hotel.id}')">الصور</button>
+              </div>
             </div>
           </article>
         `;
       }).join('');
     }
 
+    // معرض الصور (Lightbox)
+    function openGallery(id) {
+      const h = allHotels.find(x => String(x.id) === String(id));
+      if (!h) return;
+      const mainImg = h.image || (h.city === 'makkah' ? siteSettings.makkahImg : siteSettings.madinahImg);
+      lightboxImages = [{ url: mainImg, caption: "الواجهة الرئيسية" }, ...extractGallery(h).filter(g => g.url)];
+      lightboxIdx = 0;
+      document.getElementById('galleryTitle').textContent = `صور فندق: ${h.name}`;
+      renderLightbox();
+      document.getElementById('galleryModal').classList.add('open');
+    }
+
+    function renderLightbox() {
+      const cur = lightboxImages[lightboxIdx];
+      document.getElementById('lightboxMainImg').src = cur.url;
+      document.getElementById('lightboxCaption').textContent = cur.caption || `صورة ${lightboxIdx + 1} من ${lightboxImages.length}`;
+      document.getElementById('lightboxThumbs').innerHTML = lightboxImages.map((g, i) => `
+        <img src="${g.url}" class="${i === lightboxIdx ? 'active' : ''}" onclick="lightboxIdx=${i}; renderLightbox();">
+      `).join('');
+    }
+
+    function moveLightbox(step) {
+      lightboxIdx = (lightboxIdx + step + lightboxImages.length) % lightboxImages.length;
+      renderLightbox();
+    }
+
+    // نافذة الحجز
     function openBooking(id) {
       selectedHotel = allHotels.find(h => String(h.id) === String(id));
       if (!selectedHotel) return;
@@ -808,12 +857,10 @@
       document.getElementById('bookingNotes').value = '';
       document.getElementById('bookingModal').classList.add('open');
     }
-
     function changeGuests(delta) {
       guests = Math.max(1, guests + delta);
       document.getElementById('guestsCount').textContent = guests;
     }
-
     function calcNights() {
       const inVal = document.getElementById('checkIn').value;
       const outVal = document.getElementById('checkOut').value;
@@ -822,7 +869,6 @@
         if (diff > 0) document.getElementById('nightsCount').value = diff;
       }
     }
-
     function sendWhatsAppBooking() {
       if (!selectedHotel) return;
       const inDate = document.getElementById('checkIn').value || 'غير محدد';
@@ -832,10 +878,7 @@
       const customMsg = extractWaMsg(selectedHotel);
       const cityName = selectedHotel.city === 'makkah' ? 'مكة المكرمة' : 'المدينة المنورة';
 
-      let message = customMsg
-        ? `${customMsg}\n`
-        : `السلام عليكم ورحمة الله وبركاته،\nأرغب في طلب حجز عبر *قطوف | QOTOUF*:\n`;
-
+      let message = customMsg ? `${customMsg}\n` : `السلام عليكم ورحمة الله وبركاته،\nأرغب في طلب حجز عبر *قطوف | QOTOUF*:\n`;
       message += `\n🏨 *الفندق:* ${selectedHotel.name} (${selectedHotel.en})`;
       message += `\n📍 *المدينة:* ${cityName}`;
       message += `\n👥 *عدد الأشخاص:* ${guests}`;
@@ -848,13 +891,11 @@
       closeModal('bookingModal');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+    // الضغط المطول 5 ثوانٍ على شعار قطوف
     const brandEl = document.getElementById('qotoufBrand');
     let holdTimer = null;
-
     function startHold(e) {
       if (e.button && e.button !== 0) return;
       brandEl.classList.add('holding');
@@ -866,12 +907,7 @@
         document.getElementById('passwordModal').classList.add('open');
       }, 5000);
     }
-
-    function cancelHold() {
-      brandEl.classList.remove('holding');
-      clearTimeout(holdTimer);
-    }
-
+    function cancelHold() { brandEl.classList.remove('holding'); clearTimeout(holdTimer); }
     brandEl.addEventListener('pointerdown', startHold);
     brandEl.addEventListener('pointerup', cancelHold);
     brandEl.addEventListener('pointerleave', cancelHold);
@@ -884,9 +920,24 @@
         adminPassword = pass;
         closeModal('passwordModal');
         document.getElementById('adminModal').classList.add('open');
-        showAdminList();
+        switchAdminTab('hotels');
       } else {
         showToast('كلمة المرور غير صحيحة');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('tabHotels').classList.toggle('active', tab === 'hotels');
+      document.getElementById('tabSettings').classList.toggle('active', tab === 'settings');
+      document.getElementById('adminEditorView').style.display = 'none';
+      if (tab === 'hotels') {
+        document.getElementById('adminSettingsView').style.display = 'none';
+        document.getElementById('adminListView').style.display = 'block';
+        renderAdminList();
+      } else {
+        document.getElementById('adminListView').style.display = 'none';
+        document.getElementById('adminSettingsView').style.display = 'block';
+        loadSettingsIntoForm();
       }
     }
 
@@ -902,10 +953,10 @@
       document.getElementById('adminList').innerHTML = list.map(h => `
         <div class="admin-item">
           <div class="admin-item-info">
-            <img src="${h.image || (h.city === 'makkah' ? DEFAULT_MAKKAH_IMG : DEFAULT_MADINAH_IMG)}" alt="">
+            <img src="${h.image || (h.city === 'makkah' ? siteSettings.makkahImg : siteSettings.madinahImg)}" alt="">
             <div>
               <strong>${h.name}</strong>
-              <div style="font-size:12px; color:var(--muted);">${h.city === 'makkah' ? 'مكة' : 'المدينة'} — ${h.stars || ''}</div>
+              <div style="font-size:12px; color:var(--muted);">${h.city === 'makkah' ? 'مكة' : 'المدينة'} — ${1 + extractGallery(h).length} صور</div>
             </div>
           </div>
           <div style="display:flex; gap:6px;">
@@ -919,8 +970,8 @@
     function openHotelEditor(id) {
       document.getElementById('adminListView').style.display = 'none';
       document.getElementById('adminEditorView').style.display = 'block';
-      const pkgWrap = document.getElementById('packagesEditor');
-      pkgWrap.innerHTML = '';
+      document.getElementById('packagesEditor').innerHTML = '';
+      document.getElementById('galleryEditorList').innerHTML = '';
 
       if (id) {
         const h = allHotels.find(x => String(x.id) === String(id));
@@ -931,6 +982,7 @@
         document.getElementById('editEn').value = h.en || '';
         document.getElementById('editImage').value = h.image || '';
         document.getElementById('editWaMsg').value = extractWaMsg(h);
+        extractGallery(h).forEach(g => addGalleryRow(g.url, g.caption));
         const pkgs = visiblePackages(h);
         (pkgs.length ? pkgs : [{ label: '', price: '' }]).forEach(p => addPackageRow(p.label, p.price));
       } else {
@@ -943,6 +995,37 @@
         document.getElementById('editWaMsg').value = '';
         addPackageRow('8/2 - 27/2 (بالليلة)', '');
       }
+    }
+
+    function addGalleryRow(url = '', caption = '') {
+      const div = document.createElement('div');
+      div.className = 'gallery-editor-item';
+      div.innerHTML = `
+        <img src="${url || ''}" alt="">
+        <input type="text" class="gal-url" placeholder="رابط الصورة https://..." value="${url}" oninput="this.previousElementSibling.src=this.value">
+        <input type="text" class="gal-cap" placeholder="وصف (مثلاً: الغرفة، البوفيه)" value="${caption || ''}">
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">×</button>
+      `;
+      document.getElementById('galleryEditorList').appendChild(div);
+    }
+
+    async function handleMainHotelImgUpload(input) {
+      if (!input.files[0]) return;
+      showToast('جاري تجهيز الصورة...');
+      const dataUrl = await compressImageFile(input.files[0], 680, 0.62);
+      document.getElementById('editImage').value = dataUrl;
+      showToast('تم تحميل الصورة بنجاح');
+    }
+
+    async function handleGalleryUpload(input) {
+      if (!input.files.length) return;
+      showToast('جاري تجهيز الصور...');
+      for (const file of input.files) {
+        const dataUrl = await compressImageFile(file, 640, 0.58);
+        addGalleryRow(dataUrl, '');
+      }
+      input.value = '';
+      showToast('تمت إضافة الصور للمعرض');
     }
 
     function addPackageRow(label = '', price = '') {
@@ -965,6 +1048,14 @@
         if (label || price) packages.push({ label, price });
       });
 
+      const gallery = [];
+      document.querySelectorAll('#galleryEditorList .gallery-editor-item').forEach(row => {
+        const url = row.querySelector('.gal-url').value.trim();
+        const caption = row.querySelector('.gal-cap').value.trim();
+        if (url) gallery.push({ url, caption });
+      });
+      if (gallery.length) packages.push({ label: '__GALLERY__', price: JSON.stringify(gallery) });
+
       const waMsg = document.getElementById('editWaMsg').value.trim();
       if (waMsg) packages.push({ label: '__WA_MSG__', price: waMsg });
 
@@ -977,11 +1068,9 @@
         image: document.getElementById('editImage').value.trim(),
         packages
       };
-
       if (!hotel.name) return showToast('اكتب اسم الفندق أولاً');
 
-      btn.disabled = true;
-      btn.textContent = 'جاري الحفظ...';
+      btn.disabled = true; btn.textContent = 'جاري الحفظ...';
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -990,21 +1079,99 @@
         const data = await res.json();
         if (data.status === 'ok') {
           const idx = allHotels.findIndex(x => String(x.id) === String(hotel.id));
-          if (idx > -1) allHotels[idx] = hotel;
-          else allHotels.push(hotel);
-          updateCounts();
-          filterHotels();
+          if (idx > -1) allHotels[idx] = hotel; else allHotels.push(hotel);
+          updateCounts(); filterHotels();
           showToast('تم الحفظ في Google Sheet بنجاح');
           showAdminList();
-        } else {
-          showToast(data.message || 'حدث خطأ أثناء الحفظ');
-        }
-      } catch (e) {
-        showToast('تعذر الاتصال بقاعدة البيانات');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'حفظ التعديلات في قاعدة البيانات';
-      }
+        } else showToast(data.message || 'حدث خطأ أثناء الحفظ');
+      } catch (e) { showToast('تعذر الاتصال بقاعدة البيانات'); }
+      finally { btn.disabled = false; btn.textContent = 'حفظ التعديلات في قاعدة البيانات'; }
+    }
+
+    // إعدادات اللوجو وصور المدن
+    function loadSettingsIntoForm() {
+      document.getElementById('setLogoUrl').value = siteSettings.logoUrl || '';
+      document.getElementById('setLogoX').value = siteSettings.logoX || 0;
+      document.getElementById('setLogoY').value = siteSettings.logoY || 0;
+      document.getElementById('setLogoScale').value = siteSettings.logoScale || 100;
+      document.getElementById('setMakkahImg').value = siteSettings.makkahImg || '';
+      document.getElementById('setMadinahImg').value = siteSettings.madinahImg || '';
+      updateLogoPreview();
+    }
+
+    function updateLogoPreview() {
+      const url = document.getElementById('setLogoUrl').value.trim();
+      const x = document.getElementById('setLogoX').value;
+      const y = document.getElementById('setLogoY').value;
+      const sc = document.getElementById('setLogoScale').value;
+      document.getElementById('valLogoX').textContent = `${x}px`;
+      document.getElementById('valLogoY').textContent = `${y}px`;
+      document.getElementById('valLogoScale').textContent = `${sc}%`;
+
+      const styleStr = `transform: translate(${x}px, ${y}px) scale(${sc / 100});`;
+      document.getElementById('previewLogoContainer').innerHTML = url
+        ? `<img src="${url}" alt="Logo" style="${styleStr}">`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:4px;${styleStr}">${DEFAULT_LOGO_SVG}</div>`;
+    }
+
+    function resetLogo() {
+      document.getElementById('setLogoUrl').value = '';
+      document.getElementById('setLogoX').value = 0;
+      document.getElementById('setLogoY').value = 0;
+      document.getElementById('setLogoScale').value = 100;
+      updateLogoPreview();
+    }
+
+    async function handleLogoUpload(input) {
+      if (!input.files[0]) return;
+      const dataUrl = await compressImageFile(input.files[0], 300, 0.75);
+      document.getElementById('setLogoUrl').value = dataUrl;
+      updateLogoPreview();
+    }
+
+    async function handleCityImgUpload(input, targetId) {
+      if (!input.files[0]) return;
+      showToast('جاري تجهيز الصورة...');
+      const dataUrl = await compressImageFile(input.files[0], 760, 0.65);
+      document.getElementById(targetId).value = dataUrl;
+      showToast('تم تحميل الصورة بنجاح');
+    }
+
+    async function saveSiteSettings() {
+      const btn = document.getElementById('saveSettingsBtn');
+      const newSettings = {
+        logoUrl: document.getElementById('setLogoUrl').value.trim(),
+        logoX: Number(document.getElementById('setLogoX').value) || 0,
+        logoY: Number(document.getElementById('setLogoY').value) || 0,
+        logoScale: Number(document.getElementById('setLogoScale').value) || 100,
+        makkahImg: document.getElementById('setMakkahImg').value.trim() || DEFAULT_MAKKAH_IMG,
+        madinahImg: document.getElementById('setMadinahImg').value.trim() || DEFAULT_MADINAH_IMG
+      };
+
+      const settingsHotel = {
+        id: SETTINGS_ID,
+        city: "settings",
+        name: "إعدادات الموقع",
+        en: "Site Settings",
+        stars: "",
+        image: "",
+        packages: [{ label: "__SETTINGS__", price: JSON.stringify(newSettings) }]
+      };
+
+      btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ password: adminPassword, action: 'update', hotel: settingsHotel })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          siteSettings = newSettings;
+          applySiteSettings();
+          showToast('تم حفظ اللوجو وصور مكة والمدينة بنجاح!');
+        } else showToast(data.message || 'حدث خطأ أثناء الحفظ');
+      } catch (e) { showToast('تعذر الاتصال بقاعدة البيانات'); }
+      finally { btn.disabled = false; btn.textContent = 'حفظ إعدادات اللوجو والصور في Google Sheet'; }
     }
 
     async function deleteHotel(id) {
@@ -1017,16 +1184,10 @@
         const data = await res.json();
         if (data.status === 'ok') {
           allHotels = allHotels.filter(x => String(x.id) !== String(id));
-          updateCounts();
-          filterHotels();
-          renderAdminList();
+          updateCounts(); filterHotels(); renderAdminList();
           showToast('تم الحذف بنجاح');
-        } else {
-          showToast(data.message || 'حدث خطأ أثناء الحذف');
-        }
-      } catch (e) {
-        showToast('تعذر الاتصال بقاعدة البيانات');
-      }
+        } else showToast(data.message || 'حدث خطأ أثناء الحذف');
+      } catch (e) { showToast('تعذر الاتصال بقاعدة البيانات'); }
     }
 
     async function seedSheet() {
@@ -1040,17 +1201,13 @@
         const data = await res.json();
         if (data.status === 'ok') {
           allHotels = [...INITIAL_HOTELS];
-          updateCounts();
-          renderAdminList();
+          updateCounts(); renderAdminList();
           showToast('تم رفع جميع الفنادق إلى الشيت بنجاح!');
-        } else {
-          showToast(data.message || 'فشل الرفع');
-        }
-      } catch (e) {
-        showToast('تعذر الاتصال بقاعدة البيانات');
-      }
+        } else showToast(data.message || 'فشل الرفع');
+      } catch (e) { showToast('تعذر الاتصال بقاعدة البيانات'); }
     }
 
+    applySiteSettings();
     updateCounts();
     loadFromSheet();
   </script>
